@@ -361,7 +361,7 @@ function IncidentDetailsContent() {
           sx={{
             display: "flex", justifyContent: "space-between", alignItems: "center",
             borderBottom: "1px solid #333",
-            px: 3, py: 2,
+            px: 3, py: 2,bgcolor: "#1F1F1F"
           }}
         >
           <Box display="flex" alignItems="center" gap={1.5}>
@@ -375,7 +375,7 @@ function IncidentDetailsContent() {
           </IconButton>
         </DialogTitle>
 
-        <DialogContent sx={{ px: 3, py: 2.5 }}>
+        <DialogContent sx={{ px: 3, py: 2.5 , bgcolor: "#1F1F1F"}}>
           {playbookDialog.loading ? (
             <Box display="flex" justifyContent="center" py={3}>
               <CircularProgress size={28} sx={{ color: "#60A5FA" }} />
@@ -423,7 +423,7 @@ function IncidentDetailsContent() {
           )}
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2, borderTop: "1px solid #333" }}>
+        <DialogActions sx={{ px: 3, py: 2, borderTop: "1px solid #333",bgcolor: "#1F1F1F" }}>
           <Button
             variant="outlined"
             onClick={closePlaybookDialog}

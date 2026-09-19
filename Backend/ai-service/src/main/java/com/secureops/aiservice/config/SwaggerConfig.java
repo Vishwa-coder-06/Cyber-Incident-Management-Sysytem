@@ -19,7 +19,7 @@ public class SwaggerConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("SecureOps User Service")
+                        .title("SecureOps AI Service")
                         .version("1.0"))
                 .addSecurityItem(new SecurityRequirement()
                         .addList(securitySchemeName))

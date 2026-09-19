@@ -301,6 +301,7 @@ function ArticleViewContent() {
             borderBottom: "1px solid #333",
             px: 3,
             py: 2,
+            bgcolor: "#1E1E1E"
           }}
         >
           <Box display="flex" alignItems="center" gap={1.5}>
@@ -314,7 +315,7 @@ function ArticleViewContent() {
           </IconButton>
         </DialogTitle>
 
-        <DialogContent sx={{ p: 3 }}>
+        <DialogContent sx={{ p: 3,bgcolor:"#1E1E1E" }}>
           {playbookDialog.loading ? (
             <Box display="flex" justifyContent="center" py={4}>
               <CircularProgress size={30} sx={{ color: "#60A5FA" }} />
@@ -344,7 +345,7 @@ function ArticleViewContent() {
           )}
         </DialogContent>
 
-        <DialogActions sx={{ borderTop: "1px solid #333", px: 3, py: 2 }}>
+        <DialogActions sx={{ borderTop: "1px solid #333", px: 3, py: 2,bgcolor:"#1E1E1E" }}>
           <Button onClick={closePlaybookDialog} sx={{ color: "#9CA3AF", textTransform: "none" }}>
             Close
           </Button>

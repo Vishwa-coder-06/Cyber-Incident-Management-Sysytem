@@ -431,10 +431,10 @@ function AnalystIncidentDetailsContent() {
         fullWidth
         PaperProps={{ sx: { bgcolor: "#1E1E1E", color: "#FFFFFF", borderRadius: 2 } }}
       >
-        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333" }}>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333",bgcolor: "#1F1F1F" }}>
           <Box display="flex" alignItems="center" gap={1.5}>
             <ArticleOutlinedIcon sx={{ color: "#60A5FA" }} />
-            <Typography variant="h6" fontWeight={700}>
+            <Typography variant="h6" fontWeight={700} sx={{color:"#FFFFFF"}}>
               {playbookDialog.playbook?.name ?? playbookDialog.playbook?.title ?? "Playbook"}
             </Typography>
           </Box>
@@ -442,7 +442,7 @@ function AnalystIncidentDetailsContent() {
             <CloseIcon />
           </IconButton>
         </DialogTitle>
-        <DialogContent sx={{ py: 3 }}>
+        <DialogContent sx={{ py: 3,bgcolor: "#1F1F1F" }}>
           {playbookDialog.loading ? (
             <Box display="flex" justifyContent="center" py={4}>
               <CircularProgress size={28} sx={{ color: "#60A5FA" }} />
@@ -470,7 +470,7 @@ function AnalystIncidentDetailsContent() {
             </Box>
           )}
         </DialogContent>
-        <DialogActions sx={{ borderTop: "1px solid #333", px: 3, py: 2 }}>
+        <DialogActions sx={{ borderTop: "1px solid #333", px: 3, py: 2,bgcolor: "#1F1F1F" }}>
           <Button onClick={closePlaybookDialog} sx={{ color: "#9CA3AF", textTransform: "none" }}>
             Close
           </Button>

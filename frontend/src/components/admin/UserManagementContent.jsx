@@ -187,18 +187,18 @@ function UserManagementContent() {
       >
         {viewUser && (
           <>
-            <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333", py: 2 }}>
-              <Typography variant="h6" fontWeight={700} color="#FFFFFF">
+            <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333", py: 2 , bgcolor:"#1E1E1E"}}>
+              <Typography variant="h6" fontWeight={700} sx={{color:"#FFFFFF"}}>
                 User Details
               </Typography>
               <IconButton onClick={() => setViewUser(null)}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
             </DialogTitle>
-            <DialogContent sx={{ py: 3 }}>
+            <DialogContent sx={{ py: 3 ,bgcolor:"#1E1E1E"}}>
               <Box display="flex" flexDirection="column" alignItems="center" mb={3}>
                 <Avatar sx={{ bgcolor: roleColor(viewUser.role), width: 64, height: 64, fontSize: 24, fontWeight: 700, mb: 1.5 }}>
                   {initials(viewUser)}
                 </Avatar>
-                <Typography variant="h6" fontWeight={700} color="#FFFFFF">
+                <Typography variant="h6" fontWeight={700} sx={{color:"#FFFFFF"}}>
                   {`${viewUser.firstName ?? ""} ${viewUser.lastName ?? ""}`.trim() || viewUser.username}
                 </Typography>
                 <Chip label={viewUser.role} size="small" sx={{ bgcolor: roleColor(viewUser.role), color: "#FFF", mt: 0.5, fontWeight: 600 }} />
@@ -219,7 +219,7 @@ function UserManagementContent() {
               ))}
             </DialogContent>
 
-            <DialogActions sx={{ px: 3, pb: 2.5, borderTop: "1px solid #333", pt: 2 }}>
+            <DialogActions sx={{ px: 3, pb: 2.5, borderTop: "1px solid #333", pt: 2 ,bgcolor:"#1E1E1E"}}>
               <Button onClick={() => setViewUser(null)} sx={{ color: "#9CA3AF", textTransform: "none" }}>
                 Close
               </Button>

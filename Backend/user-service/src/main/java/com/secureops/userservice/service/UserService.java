@@ -6,13 +6,18 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.secureops.common.dto.UserResponse;
+import com.secureops.userservice.dto.AdminUserRequest;
 import com.secureops.userservice.dto.RegisterRequest;
 import com.secureops.userservice.dto.RegisterResponse;
 import com.secureops.userservice.dto.UserDashboardResponse;
@@ -21,6 +26,10 @@ import com.secureops.userservice.repository.UserRepository;
 
 @Service
 public class UserService {
+
+    private static final Set<String> VALID_ROLES = Set.of("ADMIN", "MANAGER", "ANALYST", "REPORTER");
+    private static final Set<String> VALID_STATUSES = Set.of("ACTIVE", "DISABLED", "INACTIVE");
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final UserRepository userRepository;    
     private final PasswordEncoder passwordEncoder;
@@ -34,16 +43,38 @@ public class UserService {
     }
     
     public RegisterResponse registerUser(RegisterRequest request) {
+        if (request == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Registration details are required.");
+        }
+
+        String firstName = request.getFirstName() != null ? request.getFirstName().trim() : "";
+        String lastName = request.getLastName() != null ? request.getLastName().trim() : "";
+        String email = request.getEmail() != null ? request.getEmail().trim().toLowerCase() : "";
+        String password = request.getPassword() != null ? request.getPassword() : "";
+
+        if (firstName.isBlank() || lastName.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "First name and last name are required.");
+        }
+        if (email.isBlank() || !EMAIL_PATTERN.matcher(email).matches()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Please enter a valid email address.");
+        }
+        if (password.length() < 8) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at least 8 characters long.");
+        }
+        if (userRepository.findByEmailIgnoreCase(email).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
+        }
 
         User user = new User();
 
-        user.setFirstName(request.getFirstName());
-        user.setLastName(request.getLastName());
-        user.setEmail(request.getEmail());
-        user.setPassword(passwordEncoder.encode(request.getPassword()));     
-        user.setRole(request.getRole());
-        user.setDepartment(request.getDepartment());
-        user.setPhone(request.getPhone());
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        // Public registration always assigns default REPORTER role — never privileged roles
+        user.setRole("REPORTER");
+        user.setDepartment(request.getDepartment() != null ? request.getDepartment().trim() : null);
+        user.setPhone(request.getPhone() != null ? request.getPhone().trim() : null);
 
         user.setStatus("ACTIVE");
         user.setCreatedAt(LocalDateTime.now());
@@ -57,6 +88,142 @@ public class UserService {
                 savedUser.getRole(),
                 "User Registered Successfully"
         );
+    }
+
+    public User createUserByAdmin(AdminUserRequest request) {
+        if (request == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User details are required.");
+        }
+
+        String firstName = request.getFirstName() != null ? request.getFirstName().trim() : "";
+        String lastName = request.getLastName() != null ? request.getLastName().trim() : "";
+        String email = request.getEmail() != null ? request.getEmail().trim().toLowerCase() : "";
+        String password = request.getPassword() != null ? request.getPassword() : "";
+        String role = request.getRole() != null ? request.getRole().trim().toUpperCase() : "ANALYST";
+        String status = request.getStatus() != null && !request.getStatus().isBlank()
+                ? request.getStatus().trim().toUpperCase()
+                : "ACTIVE";
+
+        if (firstName.isBlank() || lastName.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "First name and last name are required.");
+        }
+        if (email.isBlank() || !EMAIL_PATTERN.matcher(email).matches()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Please enter a valid email address.");
+        }
+        if (password.length() < 6) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at least 6 characters long.");
+        }
+        if (!VALID_ROLES.contains(role)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid role. Supported roles: ADMIN, MANAGER, ANALYST, REPORTER.");
+        }
+        if (!VALID_STATUSES.contains(status)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid status. Supported statuses: ACTIVE, DISABLED, INACTIVE.");
+        }
+        if (userRepository.findByEmailIgnoreCase(email).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
+        }
+
+        User user = new User();
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(role);
+        user.setDepartment(request.getDepartment() != null ? request.getDepartment().trim() : null);
+        user.setPhone(request.getPhone() != null ? request.getPhone().trim() : null);
+        user.setStatus(status);
+        user.setCreatedAt(LocalDateTime.now());
+
+        return userRepository.save(user);
+    }
+
+    public User updateUserByAdmin(Long id, AdminUserRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "The requested user could not be found."));
+
+        if (request == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Update details are required.");
+        }
+
+        if (request.getFirstName() != null) {
+            String firstName = request.getFirstName().trim();
+            if (firstName.isBlank()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "First name cannot be empty.");
+            }
+            user.setFirstName(firstName);
+        }
+
+        if (request.getLastName() != null) {
+            String lastName = request.getLastName().trim();
+            if (lastName.isBlank()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Last name cannot be empty.");
+            }
+            user.setLastName(lastName);
+        }
+
+        if (request.getEmail() != null && !request.getEmail().isBlank()) {
+            String email = request.getEmail().trim().toLowerCase();
+            if (!EMAIL_PATTERN.matcher(email).matches()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Please enter a valid email address.");
+            }
+            userRepository.findByEmailIgnoreCase(email).ifPresent(existing -> {
+                if (!existing.getUserId().equals(id)) {
+                    throw new ResponseStatusException(HttpStatus.CONFLICT, "An account with this email already exists.");
+                }
+            });
+            user.setEmail(email);
+        }
+
+        if (request.getPassword() != null && !request.getPassword().isBlank()) {
+            if (request.getPassword().length() < 6) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at least 6 characters long.");
+            }
+            user.setPassword(passwordEncoder.encode(request.getPassword()));
+        }
+
+        if (request.getRole() != null && !request.getRole().isBlank()) {
+            String role = request.getRole().trim().toUpperCase();
+            if (!VALID_ROLES.contains(role)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid role. Supported roles: ADMIN, MANAGER, ANALYST, REPORTER.");
+            }
+            user.setRole(role);
+        }
+
+        if (request.getDepartment() != null) {
+            user.setDepartment(request.getDepartment().trim());
+        }
+
+        if (request.getPhone() != null) {
+            user.setPhone(request.getPhone().trim());
+        }
+
+        if (request.getStatus() != null && !request.getStatus().isBlank()) {
+            String status = request.getStatus().trim().toUpperCase();
+            if (!VALID_STATUSES.contains(status)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid status. Supported statuses: ACTIVE, DISABLED, INACTIVE.");
+            }
+            user.setStatus(status);
+        }
+
+        return userRepository.save(user);
+    }
+
+    public User updateUserStatusByAdmin(Long id, String status) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "The requested user could not be found."));
+        String normalizedStatus = status != null ? status.trim().toUpperCase() : "";
+        if (!VALID_STATUSES.contains(normalizedStatus)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid status. Supported statuses: ACTIVE, DISABLED, INACTIVE.");
+        }
+        user.setStatus(normalizedStatus);
+        return userRepository.save(user);
+    }
+
+    public List<User> getUsersFiltered(String role, String status) {
+        return userRepository.findAll().stream()
+                .filter(u -> role == null || role.isBlank() || role.equalsIgnoreCase(u.getRole()))
+                .filter(u -> status == null || status.isBlank() || status.equalsIgnoreCase(u.getStatus()))
+                .toList();
     }
     
     
@@ -78,20 +245,33 @@ public class UserService {
 
     public User updateUser(Long id, User updatedUser) {
 
-        User user = userRepository.findById(id).orElse(null);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "The requested user could not be found."));
 
-        if (user == null) {
-            return null;
+        if (updatedUser.getFirstName() != null && !updatedUser.getFirstName().isBlank()) {
+            user.setFirstName(updatedUser.getFirstName().trim());
         }
-
-        user.setFirstName(updatedUser.getFirstName());
-        user.setLastName(updatedUser.getLastName());
-        user.setEmail(updatedUser.getEmail());
-        user.setPassword(updatedUser.getPassword());
-        user.setRole(updatedUser.getRole());
-        user.setDepartment(updatedUser.getDepartment());
-        user.setPhone(updatedUser.getPhone());
-        user.setStatus(updatedUser.getStatus());
+        if (updatedUser.getLastName() != null && !updatedUser.getLastName().isBlank()) {
+            user.setLastName(updatedUser.getLastName().trim());
+        }
+        if (updatedUser.getEmail() != null && !updatedUser.getEmail().isBlank()) {
+            user.setEmail(updatedUser.getEmail().trim().toLowerCase());
+        }
+        if (updatedUser.getPassword() != null && !updatedUser.getPassword().isBlank()) {
+            user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+        }
+        if (updatedUser.getRole() != null && !updatedUser.getRole().isBlank()) {
+            user.setRole(updatedUser.getRole().trim().toUpperCase());
+        }
+        if (updatedUser.getDepartment() != null) {
+            user.setDepartment(updatedUser.getDepartment().trim());
+        }
+        if (updatedUser.getPhone() != null) {
+            user.setPhone(updatedUser.getPhone().trim());
+        }
+        if (updatedUser.getStatus() != null && !updatedUser.getStatus().isBlank()) {
+            user.setStatus(updatedUser.getStatus().trim().toUpperCase());
+        }
 
         return userRepository.save(user);
     }

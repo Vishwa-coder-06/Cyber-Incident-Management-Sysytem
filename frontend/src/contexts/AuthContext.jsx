@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { loginUser } from "../services/authServices";
+import { loginUser, googleLoginUser } from "../services/authServices";
 import api from "../api/axios";
 
 const AuthContext = createContext(null);
@@ -7,13 +7,14 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
 
   const [user, setUser] = useState(() => {
-
     const storedUser = localStorage.getItem("user");
-
     if (storedUser) {
-      return JSON.parse(storedUser);
+      try {
+        return JSON.parse(storedUser);
+      } catch {
+        localStorage.removeItem("user");
+      }
     }
-
     return null;
   });
 
@@ -21,18 +22,10 @@ export const AuthProvider = ({ children }) => {
     return localStorage.getItem("token");
   });
 
-  const login = async (email, password) => {
-
-    console.log("AUTH CONTEXT LOGIN");
-
-    const data = await loginUser(email, password);
-
-    console.log("LOGIN DATA:", data);
-
+  const completeSession = async (data, fallbackEmail = null) => {
     localStorage.setItem("token", data.token);
     setToken(data.token);
 
-    // Fetch full user profile (userId, email, etc.) from /api/users/me
     let meData = null;
     try {
       const meRes = await api.get("/api/users/me", {
@@ -47,21 +40,26 @@ export const AuthProvider = ({ children }) => {
       username: data.username,
       role: data.role,
       userId: meData?.userId ?? data.userId ?? data.id ?? null,
-      email: meData?.email ?? data.email ?? email,
+      email: meData?.email ?? data.email ?? fallbackEmail,
       firstName: meData?.firstName ?? null,
       lastName: meData?.lastName ?? null,
       profilePhoto: meData?.profilePhoto ?? null,
       updatedAt: Date.now(),
     };
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(loggedInUser)
-    );
-
+    localStorage.setItem("user", JSON.stringify(loggedInUser));
     setUser(loggedInUser);
-
     return data;
+  };
+
+  const login = async (email, password) => {
+    const data = await loginUser(email, password);
+    return completeSession(data, email);
+  };
+
+  const loginWithGoogle = async (idToken) => {
+    const data = await googleLoginUser(idToken);
+    return completeSession(data);
   };
 
   const refreshUser = async () => {
@@ -92,10 +90,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-
     setToken(null);
     setUser(null);
   };
@@ -106,6 +102,7 @@ export const AuthProvider = ({ children }) => {
         user,
         token,
         login,
+        loginWithGoogle,
         logout,
         refreshUser,
         isAuthenticated: !!token,
@@ -117,14 +114,9 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => {
-
   const context = useContext(AuthContext);
-
   if (!context) {
-    throw new Error(
-      "useAuth must be used inside AuthProvider"
-    );
+    throw new Error("useAuth must be used inside AuthProvider");
   }
-
   return context;
 };

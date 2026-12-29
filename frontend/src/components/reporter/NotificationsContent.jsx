@@ -13,7 +13,7 @@ import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
 
-import { getMyNotifications, markAllRead } from "../../services/notificationService";
+import { getMyNotifications, markAllRead, markOneRead } from "../../services/notificationService";
 
 function getIcon(type) {
   const t = (type || "").toUpperCase();
@@ -58,10 +58,25 @@ function NotificationsContent() {
       setNotifications((prev) =>
         prev.map((n) => ({ ...n, status: "READ" }))
       );
+      window.dispatchEvent(new Event("notifications-updated"));
     } catch {
       // silently fail
     } finally {
       setMarking(false);
+    }
+  };
+
+  const handleMarkOne = async (item) => {
+    const id = item.notificationId ?? item.id;
+    if (!id || item.status === "READ") return;
+    try {
+      await markOneRead(id);
+      setNotifications((prev) =>
+        prev.map((n) => ((n.notificationId ?? n.id) === id ? { ...n, status: "READ" } : n))
+      );
+      window.dispatchEvent(new Event("notifications-updated"));
+    } catch {
+      // silently fail
     }
   };
 
@@ -99,12 +114,15 @@ function NotificationsContent() {
         notifications.map((item, index) => (
           <Box key={item.notificationId ?? item.id ?? index}>
             <Box
+              onClick={() => handleMarkOne(item)}
               sx={{
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
                 py: 2,
                 opacity: item.status === "READ" ? 0.6 : 1,
+                cursor: item.status === "READ" ? "default" : "pointer",
+                "&:hover": item.status === "READ" ? {} : { bgcolor: "rgba(255,255,255,0.04)", borderRadius: 1 },
               }}
             >
               {/* Left */}

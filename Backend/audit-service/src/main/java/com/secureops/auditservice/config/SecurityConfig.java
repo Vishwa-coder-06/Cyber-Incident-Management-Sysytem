@@ -2,6 +2,7 @@ package com.secureops.auditservice.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -38,6 +39,12 @@ public class SecurityConfig {
                    )
 
                     .permitAll()
+
+                    .requestMatchers(HttpMethod.POST, "/api/audits", "/api/admin/audits")
+                    .authenticated()
+
+                    .requestMatchers(HttpMethod.GET, "/api/audits/**", "/api/admin/audits/**")
+                    .hasRole("ADMIN")
 
                     .anyRequest()
 

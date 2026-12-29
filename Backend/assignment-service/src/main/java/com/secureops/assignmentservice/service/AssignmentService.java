@@ -80,15 +80,17 @@ public class AssignmentService {
                 new NotificationRequest();
 
         notification.setUserId(saved.getAnalystId());
-
         notification.setTitle("New Incident Assigned");
-
         notification.setMessage(
                 "Incident #" + saved.getIncidentId()
                 + " has been assigned to you."
         );
 
-        notificationClient.createNotification(notification);
+        try {
+            notificationClient.createNotification(notification);
+        } catch (Exception ignored) {
+            // Non-blocking notification
+        }
 
         return new AssignmentResponse(
                 saved.getAssignmentId(),
@@ -234,17 +236,23 @@ public class AssignmentService {
         List<AnalystIncidentResponse> activeIncidents =
                 activeAssignments.stream()
                         .map(a -> {
-
-                            IncidentSummary incident =
-                                    incidentClient.getIncidentSummary(
-                                            a.getIncidentId());
-
-                            return new AnalystIncidentResponse(
-                                    incident.getIncidentId(),
-                                    incident.getTitle(),
-                                    incident.getSeverity()
-                            );
+                            try {
+                                IncidentSummary incident =
+                                        incidentClient.getIncidentSummary(
+                                                a.getIncidentId());
+                                if (incident == null) {
+                                    return null;
+                                }
+                                return new AnalystIncidentResponse(
+                                        incident.getIncidentId(),
+                                        incident.getTitle(),
+                                        incident.getSeverity()
+                                );
+                            } catch (Exception ex) {
+                                return null;
+                            }
                         })
+                        .filter(java.util.Objects::nonNull)
                         .toList();
 
         List<Assignment> resolvedAssignments =
@@ -253,6 +261,7 @@ public class AssignmentService {
                         .filter(a ->
                                 "RESOLVED".equalsIgnoreCase(
                                         a.getStatus())
+                                && a.getAssignedAt() != null
                                 && a.getResolvedAt() != null)
                         .toList();
 
@@ -278,8 +287,15 @@ public class AssignmentService {
         String averageResolutionTime =
                 String.format("%.1fh", averageHours);
         
-        List<KnowledgeSummary> recentKbArticles =
-                knowledgeClient.getRecentArticles();
+        List<KnowledgeSummary> recentKbArticles;
+        try {
+            recentKbArticles = knowledgeClient.getRecentArticles();
+            if (recentKbArticles == null) {
+                recentKbArticles = List.of();
+            }
+        } catch (Exception ex) {
+            recentKbArticles = List.of();
+        }
 
         return new AnalystDashboardResponse(
                 assignedToYou,
@@ -301,9 +317,15 @@ public class AssignmentService {
 
         List<IncidentSummary> unassigned =
                 incidentClient.getUnassignedIncidents();
+        if (unassigned == null) {
+            unassigned = List.of();
+        }
 
         List<UserResponse> analysts =
                 userClient.getUsersByRole("ANALYST");
+        if (analysts == null) {
+            analysts = List.of();
+        }
 
         List<AnalystWorkloadResponse> workload =
                 analysts.stream()

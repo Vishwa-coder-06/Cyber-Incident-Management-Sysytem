@@ -66,6 +66,7 @@ public class IncidentService {
     private final ObjectMapper objectMapper;
     private final RestClient knowledgeRestClient;
     private final com.secureops.incidentservice.client.AuditServiceClient auditServiceClient;
+    private final com.secureops.incidentservice.client.NotificationServiceClient notificationServiceClient;
 
     public IncidentService(
             IncidentRepository incidentRepository,
@@ -77,6 +78,7 @@ public class IncidentService {
             IncidentResolutionRepository incidentResolutionRepository,
             ObjectMapper objectMapper,
             com.secureops.incidentservice.client.AuditServiceClient auditServiceClient,
+            com.secureops.incidentservice.client.NotificationServiceClient notificationServiceClient,
             @Value("${knowledge.service.url:http://localhost:8085}") String knowledgeServiceUrl) {
         this.incidentRepository = incidentRepository;
         this.userClient = userClient;
@@ -87,6 +89,7 @@ public class IncidentService {
         this.incidentResolutionRepository = incidentResolutionRepository;
         this.objectMapper = objectMapper;
         this.auditServiceClient = auditServiceClient;
+        this.notificationServiceClient = notificationServiceClient;
         this.knowledgeRestClient = RestClient.builder()
                 .baseUrl(knowledgeServiceUrl)
                 .build();
@@ -185,7 +188,14 @@ public class IncidentService {
 
     		Incident saved = incidentRepository.save(incident);
     		auditServiceClient.logEvent(analystId, "INCIDENT_ASSIGNED",
-    		        "Incident #" + incidentId + " assigned to analyst #" + analystId, "INCIDENT");
+    		        "Incident #" + incidentId + " assigned to analyst #" + analystId, "ASSIGN");
+    		if (saved.getReportedBy() != null) {
+    		    notificationServiceClient.sendNotification(
+    		            saved.getReportedBy(),
+    		            "Incident Assigned",
+    		            "Your incident #" + incidentId + " (" + saved.getTitle() + ") has been assigned to an analyst.",
+    		            "STATUS_UPDATE");
+    		}
     		return saved;
 
      }
@@ -442,7 +452,10 @@ public class IncidentService {
                 incidentRepository.save(incident);
 
         auditServiceClient.logEvent(reporterId, "INCIDENT_SUBMITTED",
-                "Incident #" + saved.getIncidentId() + " submitted: " + saved.getTitle(), "INCIDENT");
+                "Incident #" + saved.getIncidentId() + " submitted: " + saved.getTitle(), "CREATE");
+
+        notifyRole("MANAGER", "New Incident Submitted",
+                "Incident #" + saved.getIncidentId() + " (" + saved.getTitle() + ") requires triage.", "INCIDENT");
 
         // Capture Bearer token BEFORE async dispatch — the request context
 
@@ -957,9 +970,35 @@ public class IncidentService {
         incidentTimelineEventRepository.save(event);
 
         auditServiceClient.logEvent(userId, "INCIDENT_RESOLVED",
-                "Incident #" + incidentId + " resolved by " + userName + ": " + request.getFinalAttackType() + " / " + request.getFinalSeverity(), "RESOLUTION");
+                "Incident #" + incidentId + " resolved by " + userName + ": " + request.getFinalAttackType() + " / " + request.getFinalSeverity(), "UPDATE");
+
+        if (incident.getReportedBy() != null) {
+            notificationServiceClient.sendNotification(
+                    incident.getReportedBy(),
+                    "Incident Resolved",
+                    "Your incident #" + incidentId + " (" + incident.getTitle() + ") has been resolved.",
+                    "RESOLVED");
+        }
+        if ("CRITICAL".equalsIgnoreCase(incident.getSeverity())) {
+            notifyRole("ADMIN", "Critical Incident Resolved",
+                    "Critical incident #" + incidentId + " (" + incident.getTitle() + ") was resolved by " + userName + ".",
+                    "RESOLVED");
+        }
 
         return toResolutionResponse(incident, saved, request.getResolutionSteps());
+    }
+
+    private void notifyRole(String role, String title, String message, String type) {
+        try {
+            List<UserResponse> users = userClient.getUsersByRole(role);
+            if (users != null) {
+                for (UserResponse u : users) {
+                    notificationServiceClient.sendNotification(u.getUserId(), title, message, type);
+                }
+            }
+        } catch (Exception e) {
+            log.warn("[NOTIFY-ROLE] Failed to notify role {}: {}", role, e.getMessage());
+        }
     }
 
     public IncidentResolutionResponse getIncidentResolution(Long incidentId) {
@@ -1120,8 +1159,8 @@ public class IncidentService {
                         !status.isBlank() &&
                         !status.equalsIgnoreCase("ALL")) {
 
-                        return incident.getStatus()
-                                .equalsIgnoreCase(status);
+                        return incident.getStatus() != null
+                                && incident.getStatus().equalsIgnoreCase(status);
                     }
 
                     return true;
@@ -1133,8 +1172,8 @@ public class IncidentService {
                         !severity.isBlank() &&
                         !severity.equalsIgnoreCase("ALL")) {
 
-                        return incident.getSeverity()
-                                .equalsIgnoreCase(severity);
+                        return incident.getSeverity() != null
+                                && incident.getSeverity().equalsIgnoreCase(severity);
                     }
 
                     return true;
@@ -1151,9 +1190,8 @@ public class IncidentService {
                     String value =
                             search.toLowerCase();
 
-                    return incident.getTitle()
-                            .toLowerCase()
-                            .contains(value);
+                    return incident.getTitle() != null
+                            && incident.getTitle().toLowerCase().contains(value);
                 })
 
                 .toList();

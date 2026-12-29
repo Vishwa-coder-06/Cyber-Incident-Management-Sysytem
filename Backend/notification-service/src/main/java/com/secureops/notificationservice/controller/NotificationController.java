@@ -47,9 +47,10 @@ public class NotificationController {
 
     @GetMapping("/{id}")
     public Notification getById(
-            @PathVariable Long id){
+            @PathVariable Long id,
+            Authentication authentication){
 
-        return service.getById(id);
+        return service.getById(id, authentication.getName(), isAdmin(authentication));
 
     }
 
@@ -64,9 +65,10 @@ public class NotificationController {
 
     @DeleteMapping("/{id}")
     public void delete(
-            @PathVariable Long id){
+            @PathVariable Long id,
+            Authentication authentication){
 
-        service.delete(id);
+        service.delete(id, authentication.getName(), isAdmin(authentication));
 
     }
     
@@ -90,9 +92,15 @@ public class NotificationController {
     
     @PutMapping("/{id}/read")
     public Notification markAsRead(
-            @PathVariable Long id) {
+            @PathVariable Long id,
+            Authentication authentication) {
 
-        return service.markAsRead(id);
+        return service.markAsRead(id, authentication.getName(), isAdmin(authentication));
+    }
+
+    private boolean isAdmin(Authentication authentication) {
+        return authentication != null && authentication.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
     }
     
     @PutMapping("/me/read-all")

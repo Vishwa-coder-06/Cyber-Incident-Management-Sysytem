@@ -1,7 +1,25 @@
-import { Box, Typography, Button, Link, TextField  } from "@mui/material";
+import { useState } from "react";
+import { Box, Typography, Button, Link, TextField, Alert } from "@mui/material";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import { Link as RouterLink } from "react-router-dom";
 
 function ForgotPasswordForm() {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError("");
+    setSubmitted(false);
+    const trimmed = email.trim();
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    setSubmitted(true);
+  };
+
   return (
     <Box
       sx={{
@@ -13,10 +31,12 @@ function ForgotPasswordForm() {
       }}
     >
       <Box
+        component="form"
+        onSubmit={handleSubmit}
         sx={{
           width: "100%",
-          maxWidth:380,
-          mx:2,
+          maxWidth: 380,
+          mx: 2,
           bgcolor: "#2D2D2D",
           borderRadius: 4,
           p: 5,
@@ -24,7 +44,6 @@ function ForgotPasswordForm() {
           boxShadow: "0 25px 60px rgba(0,0,0,0.35)",
         }}
       >
-        {/* Lock Icon */}
         <Box
           sx={{
             width: 64,
@@ -41,117 +60,96 @@ function ForgotPasswordForm() {
           <LockOutlinedIcon sx={{ color: "#fff", fontSize: 32 }} />
         </Box>
 
-        {/* Heading */}
-        <Typography
-          variant="h4"
-          sx={{
-            color: "#fff",
-            fontWeight: 700,
-            mb: 1,
-          }}
-        >
+        <Typography variant="h4" sx={{ color: "#fff", fontWeight: 700, mb: 1 }}>
           Forgot your password?
         </Typography>
 
-        {/* Subtitle */}
-        <Typography
-          sx={{
-            color: "#A0A0A0",
-            fontSize: 14,
-            mb: 4,
-          }}
-        >
-          Enter your email and we'll send a reset link.
+        <Typography sx={{ color: "#A0A0A0", fontSize: 14, mb: 4 }}>
+          Enter your email and we&apos;ll send a reset link.
         </Typography>
 
         <Typography
-            sx={{
+          sx={{
             textAlign: "left",
             color: "#FFFFFF",
             fontSize: 14,
             fontWeight: 600,
             mb: 1,
-            }}
-           >
-            Email address
+          }}
+        >
+          Email address
         </Typography>
 
         <TextField
-  fullWidth
-  placeholder="name@company.com"
-  sx={{
-    mb: 3,
+          fullWidth
+          placeholder="name@company.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          sx={{
+            mb: 3,
+            "& .MuiOutlinedInput-root": {
+              bgcolor: "#3A3A3A",
+              color: "#FFFFFF",
+              borderRadius: 2,
+              "& fieldset": { borderColor: "#555555" },
+              "&:hover fieldset": { borderColor: "#FFFFFF" },
+              "&.Mui-focused fieldset": { borderColor: "#1565C0", borderWidth: 2 },
+              "& input": { color: "#FFFFFF" },
+            },
+            "& .MuiInputBase-input::placeholder": { color: "#BDBDBD", opacity: 1 },
+          }}
+        />
 
-    "& .MuiOutlinedInput-root": {
-      bgcolor: "#3A3A3A",
-      color: "#FFFFFF",
-      borderRadius: 2,
+        {error && (
+          <Alert severity="error" sx={{ mb: 2, textAlign: "left", bgcolor: "#2D1616", color: "#FCA5A5" }}>
+            {error}
+          </Alert>
+        )}
 
-      "& fieldset": {
-        borderColor: "#555555",
-      },
+        {submitted && (
+          <Alert severity="info" sx={{ mb: 2, textAlign: "left", bgcolor: "#13263A", color: "#93C5FD" }}>
+            If an account exists for {email.trim()}, please contact your SecureOps administrator to reset your password.
+          </Alert>
+        )}
 
-      "&:hover fieldset": {
-        borderColor: "#FFFFFF",
-      },
+        <Button
+          fullWidth
+          type="submit"
+          variant="outlined"
+          sx={{
+            height: 52,
+            color: "#FFFFFF",
+            borderColor: "#FFFFFF",
+            borderWidth: 2,
+            borderRadius: 2,
+            textTransform: "none",
+            fontWeight: 600,
+            transition: "0.3s",
+            "&:hover": {
+              bgcolor: "#FFFFFF",
+              color: "#121212",
+              borderColor: "#FFFFFF",
+            },
+          }}
+        >
+          Send reset link
+        </Button>
 
-      "&.Mui-focused fieldset": {
-        borderColor: "#1565C0",
-        borderWidth: 2,
-      },
-
-      "& input": {
-        color: "#FFFFFF",
-      },
-    },
-
-    "& .MuiInputBase-input::placeholder": {
-      color: "#BDBDBD",
-      opacity: 1,
-    },
-  }}
-/>
-
-<Button
-  fullWidth
-  variant="outlined"
-  sx={{
-    height: 52,
-    color: "#FFFFFF",
-    borderColor: "#FFFFFF",
-    borderWidth: 2,
-    borderRadius: 2,
-    textTransform: "none",
-    fontWeight: 600,
-    transition:"0.3s",
-
-    "&:hover": {
-      bgcolor: "#FFFFFF",
-      color: "#121212",
-      borderColor: "#FFFFFF",
-    },
-  }}
->
-  Send reset link
-</Button>
-
-<Link
-  href="/login"
-  underline="none"
-  sx={{
-    display: "block",
-    mt: 3,
-    color: "#1565C0",
-    fontSize: 14,
-    textAlign: "center",
-
-    "&:hover": {
-      textDecoration: "underline",
-    },
-  }}
->
-  Back to login
-</Link>
+        <Link
+          component={RouterLink}
+          to="/login"
+          underline="none"
+          sx={{
+            display: "block",
+            mt: 3,
+            color: "#4DA3FF",
+            fontSize: 14,
+            textAlign: "center",
+            "&:hover": { textDecoration: "underline" },
+          }}
+        >
+          Back to login
+        </Link>
       </Box>
     </Box>
   );

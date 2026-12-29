@@ -3,6 +3,7 @@ package com.secureops.notificationservice.service;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +36,28 @@ public class NotificationService {
     public NotificationResponse create(
             NotificationRequest request) {
 
+        String type = (request.getType() != null && !request.getType().isBlank())
+                ? request.getType().trim().toUpperCase()
+                : "INFO";
+
+        if (request.getUserId() != null) {
+            NotificationPreference pref = preferenceRepository
+                    .findByUserId(request.getUserId())
+                    .orElse(null);
+
+            if (pref != null && !isNotificationAllowed(pref, type)) {
+                return new NotificationResponse(
+                        null,
+                        request.getTitle(),
+                        "Skipped due to user notification preferences"
+                );
+            }
+        }
+
+        String status = (request.getStatus() != null && !request.getStatus().isBlank())
+                ? request.getStatus().trim().toUpperCase()
+                : "UNREAD";
+
         Notification notification =
                 new Notification();
 
@@ -47,11 +70,9 @@ public class NotificationService {
         notification.setMessage(
                 request.getMessage());
 
-        notification.setType(
-                request.getType());
+        notification.setType(type);
 
-        notification.setStatus(
-                request.getStatus());
+        notification.setStatus(status);
 
         notification.setCreatedAt(
                 LocalDateTime.now());
@@ -66,16 +87,38 @@ public class NotificationService {
         );
     }
 
+    private boolean isNotificationAllowed(NotificationPreference pref, String type) {
+        if (type.contains("ASSIGN")) {
+            return pref.isAssignmentUpdates();
+        }
+        if (type.contains("AI")) {
+            return pref.isAiAnalysisComplete();
+        }
+        if (type.contains("STATUS") || type.contains("RESOLV") || type.contains("INCIDENT")) {
+            return pref.isIncidentStatusUpdates();
+        }
+        return pref.isSystemNotifications();
+    }
+
     // GET ALL
     public List<Notification> getAll() {
         return repository.findAll();
     }
 
     // GET BY ID
-    public Notification getById(Long id) {
+    public Notification getById(Long id, String email, boolean isAdmin) {
 
-        return repository.findById(id)
+        Notification notification = repository.findById(id)
                 .orElse(null);
+
+        if (notification != null && !isAdmin) {
+            UserResponse user = userClient.getUserByEmail(email);
+            if (!notification.getUserId().equals(user.getUserId())) {
+                throw new AccessDeniedException("Not authorized to view this notification");
+            }
+        }
+
+        return notification;
     }
 
     // UPDATE
@@ -107,7 +150,17 @@ public class NotificationService {
     }
 
     // DELETE
-    public void delete(Long id) {
+    public void delete(Long id, String email, boolean isAdmin) {
+        Notification notification = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Notification Not Found"));
+
+        if (!isAdmin) {
+            UserResponse user = userClient.getUserByEmail(email);
+            if (!notification.getUserId().equals(user.getUserId())) {
+                throw new AccessDeniedException("Not authorized to delete this notification");
+            }
+        }
+
         repository.deleteById(id);
     }
 
@@ -137,13 +190,20 @@ public class NotificationService {
     }
 
     // MARK ONE READ
-    public Notification markAsRead(Long id) {
+    public Notification markAsRead(Long id, String email, boolean isAdmin) {
 
         Notification notification =
                 repository.findById(id)
                         .orElseThrow(() ->
                                 new RuntimeException(
                                     "Notification Not Found"));
+
+        if (!isAdmin) {
+            UserResponse user = userClient.getUserByEmail(email);
+            if (!notification.getUserId().equals(user.getUserId())) {
+                throw new AccessDeniedException("Not authorized to update this notification");
+            }
+        }
 
         notification.setStatus("READ");
 

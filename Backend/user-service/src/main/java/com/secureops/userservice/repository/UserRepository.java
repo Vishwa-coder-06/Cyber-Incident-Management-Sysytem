@@ -10,6 +10,7 @@ import com.secureops.userservice.entity.User;
 public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmail(String email);
+    Optional<User> findByEmailIgnoreCase(String email);
     
     long countByStatus(String status);
     long countByRole(String role);

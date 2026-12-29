@@ -33,8 +33,8 @@ export const getProfileStats = async () => {
 
 // ─── Admin - User Management ──────────────────────────────────────────────────
 
-export const getAllUsers = async () => {
-  const response = await api.get("/api/admin/users");
+export const getAllUsers = async (params = {}) => {
+  const response = await api.get("/api/admin/users", { params });
   return response.data;
 };
 
@@ -44,7 +44,7 @@ export const searchUsers = async (keyword) => {
 };
 
 export const createUser = async (userData) => {
-  // userData: { firstName, lastName, email, password, role, department, phone }
+  // userData: { firstName, lastName, email, password, role, department, phone, status }
   const response = await api.post("/api/admin/users", userData);
   return response.data;
 };
@@ -54,8 +54,13 @@ export const updateUser = async (id, userData) => {
   return response.data;
 };
 
+export const updateUserStatus = async (id, status) => {
+  const response = await api.patch(`/api/admin/users/${id}/status`, { status });
+  return response.data;
+};
+
 export const deleteUser = async (id) => {
-  const response = await api.delete(`/api/users/${id}`);
+  const response = await api.delete(`/api/admin/users/${id}`);
   return response.data;
 };
 

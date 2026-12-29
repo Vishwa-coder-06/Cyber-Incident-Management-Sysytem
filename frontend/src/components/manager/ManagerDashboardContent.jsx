@@ -50,7 +50,9 @@ function ManagerDashboardContent() {
           <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
             <Typography sx={{color:"#9CA3AF"}}>MTTR (avg)</Typography>
             <Typography variant="h3" sx={{ color: "#F59E0B", fontWeight: 700 }}>
-              {data?.mttr != null ? `${data.mttr}h` : "—"}
+              {data?.mttr != null
+                ? (String(data.mttr).endsWith("h") ? data.mttr : `${data.mttr}h`)
+                : "—"}
             </Typography>
           </Paper>
         </Grid>

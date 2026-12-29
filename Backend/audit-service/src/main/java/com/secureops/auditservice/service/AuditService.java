@@ -73,7 +73,7 @@ public class AuditService {
          String keyword) {
 
      return auditRepository
-             .findByActionContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
+             .findByActionContainingIgnoreCaseOrDescriptionContainingIgnoreCaseOrderByCreatedAtDesc(
                      keyword,
                      keyword);
  }
@@ -83,7 +83,7 @@ public class AuditService {
          String action) {
 
      return auditRepository
-             .findByActionContainingIgnoreCase(
+             .findByActionContainingIgnoreCaseOrderByCreatedAtDesc(
                      action);
  }
 
@@ -92,10 +92,10 @@ public class AuditService {
          Long userId) {
 
      return auditRepository
-             .findByUserId(userId);
+             .findByUserIdOrderByCreatedAtDesc(userId);
  }
  
  public List<AuditEvent> getAllAudits() {
-	    return auditRepository.findAll();
+	    return auditRepository.findAllByOrderByCreatedAtDesc();
 	}
 }

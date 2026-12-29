@@ -1,4 +1,4 @@
-package com.secureops.assingnmentservice;
+package com.secureops.assignmentservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

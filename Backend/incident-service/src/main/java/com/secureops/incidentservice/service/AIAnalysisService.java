@@ -166,14 +166,15 @@ public class AIAnalysisService {
             incident.setAiStatus("COMPLETED");
             incident.setCategory(aiResp.attackType);
 
-            // ONLY set severity from AI rule if incident has no severity yet.
-            // Never overwrite analyst-confirmed severity.
-            if (incident.getSeverity() == null || incident.getSeverity().isBlank()) {
+            // Update severity from AI analysis until the incident is resolved/closed.
+            boolean isResolvedOrClosed = "RESOLVED".equalsIgnoreCase(incident.getStatus())
+                    || "CLOSED".equalsIgnoreCase(incident.getStatus());
+            if (!isResolvedOrClosed && aiResp.severity != null && !aiResp.severity.isBlank()) {
                 incident.setSeverity(aiResp.severity);
                 log.info("[AI] Set incident {} severity to AI-derived: {}", incidentId, aiResp.severity);
             } else {
-                log.info("[AI] Incident {} already has severity={} — not overwriting with AI value",
-                        incidentId, incident.getSeverity());
+                log.info("[AI] Incident {} status={} severity={} — keeping existing severity",
+                        incidentId, incident.getStatus(), incident.getSeverity());
             }
 
             incident.setUpdatedAt(LocalDateTime.now());

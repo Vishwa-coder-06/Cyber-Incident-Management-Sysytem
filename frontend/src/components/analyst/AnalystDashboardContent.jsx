@@ -110,7 +110,9 @@ function AnalystDashboardContent() {
           <Typography sx={{ color: "#9CA3AF" }}>Avg resolution time</Typography>
           <Typography sx={{ color: "#F59E0B", fontSize: 42, fontWeight: 700, mt: 2 }}>
             {data?.averageResolutionTime != null
-              ? `${data.averageResolutionTime}h`
+              ? (String(data.averageResolutionTime).endsWith("h")
+                  ? data.averageResolutionTime
+                  : `${data.averageResolutionTime}h`)
               : "0.0h"}
           </Typography>
         </Paper>

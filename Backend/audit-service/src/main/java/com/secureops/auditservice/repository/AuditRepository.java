@@ -13,14 +13,16 @@ public interface AuditRepository
     long countByCreatedAtAfter(LocalDateTime date);
 
     List<AuditEvent> findTop5ByOrderByCreatedAtDesc();
-    
-    List<AuditEvent> findByActionContainingIgnoreCase(
+
+    List<AuditEvent> findAllByOrderByCreatedAtDesc();
+
+    List<AuditEvent> findByActionContainingIgnoreCaseOrderByCreatedAtDesc(
             String action);
 
-    List<AuditEvent> findByUserId(
+    List<AuditEvent> findByUserIdOrderByCreatedAtDesc(
             Long userId);
 
-    List<AuditEvent> findByActionContainingIgnoreCaseOrDescriptionContainingIgnoreCase(
+    List<AuditEvent> findByActionContainingIgnoreCaseOrDescriptionContainingIgnoreCaseOrderByCreatedAtDesc(
             String action,
             String description);
 }

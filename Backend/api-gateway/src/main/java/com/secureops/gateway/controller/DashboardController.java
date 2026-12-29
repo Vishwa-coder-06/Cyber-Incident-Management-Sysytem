@@ -185,6 +185,14 @@ public class DashboardController {
                             result.getT2();
 
 
+                    if (analystList == null || analystList.isEmpty()) {
+                        return Mono.just(new ManagerAssignmentResponse(
+                                incidentData,
+                                List.of(),
+                                null
+                        ));
+                    }
+
                     // 4. Get active incident count for every analyst
                     List<Mono<AnalystAssignmentResponse>>
                             analystRequests =
@@ -304,6 +312,9 @@ public class DashboardController {
 
         // Get workload for every analyst
         return analysts.flatMap(analystList -> {
+            if (analystList == null || analystList.isEmpty()) {
+                return Mono.just(new ManagerWorkloadResponse(0L, 0.0, List.of()));
+            }
 
             List<Mono<AnalystAssignmentResponse>> requests =
                     analystList.stream()

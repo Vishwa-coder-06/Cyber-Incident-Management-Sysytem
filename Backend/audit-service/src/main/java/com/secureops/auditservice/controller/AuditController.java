@@ -9,7 +9,7 @@ import com.secureops.auditservice.entity.AuditEvent;
 import com.secureops.auditservice.service.AuditService;
 
 @RestController
-@RequestMapping("/api/audits")
+@RequestMapping({"/api/audits", "/api/admin/audits"})
 public class AuditController {
 
     private final AuditService auditService;

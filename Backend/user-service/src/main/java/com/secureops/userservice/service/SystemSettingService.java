@@ -3,6 +3,7 @@ package com.secureops.userservice.service;
 
 import org.springframework.stereotype.Service;
 
+import com.secureops.userservice.client.AuditServiceClient;
 import com.secureops.userservice.entity.SystemSetting;
 import com.secureops.userservice.repository.SystemSettingRepository;
 
@@ -11,11 +12,14 @@ import com.secureops.userservice.repository.SystemSettingRepository;
 public class SystemSettingService {
 
     private final SystemSettingRepository repository;
+    private final AuditServiceClient auditServiceClient;
 
     public SystemSettingService(
-            SystemSettingRepository repository) {
+            SystemSettingRepository repository,
+            AuditServiceClient auditServiceClient) {
 
         this.repository = repository;
+        this.auditServiceClient = auditServiceClient;
     }
 
     public SystemSetting getSettings() {
@@ -76,6 +80,9 @@ public class SystemSettingService {
         settings.setAiSeverityOverrideAllowed(
                 updated.isAiSeverityOverrideAllowed());
 
-        return repository.save(settings);
+        SystemSetting saved = repository.save(settings);
+        auditServiceClient.logEvent(0L, "SETTINGS_UPDATED",
+                "Admin updated system security/notification/AI settings", "UPDATE");
+        return saved;
     }
 }

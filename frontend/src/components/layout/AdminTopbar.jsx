@@ -32,9 +32,18 @@ function AdminTopbar({
     : user?.username ?? username;
 
   useEffect(() => {
-    getUnreadCount()
-      .then((count) => setUnreadCount(typeof count === "number" ? count : 0))
-      .catch(() => setUnreadCount(0));
+    const refresh = () => {
+      getUnreadCount()
+        .then((count) => setUnreadCount(typeof count === "number" ? count : 0))
+        .catch(() => setUnreadCount(0));
+    };
+    refresh();
+    window.addEventListener("notifications-updated", refresh);
+    const interval = setInterval(refresh, 30000);
+    return () => {
+      window.removeEventListener("notifications-updated", refresh);
+      clearInterval(interval);
+    };
   }, []);
 
   return (
@@ -61,7 +70,7 @@ function AdminTopbar({
 
         <Box sx={{ flexGrow: 1 }} />
 
-        <IconButton color="inherit" onClick={() => navigate("/admin/audit-logs")}>
+        <IconButton color="inherit" onClick={() => navigate("/admin/notifications")}>
           <Badge badgeContent={unreadCount} color="error">
             <NotificationsIcon />
           </Badge>

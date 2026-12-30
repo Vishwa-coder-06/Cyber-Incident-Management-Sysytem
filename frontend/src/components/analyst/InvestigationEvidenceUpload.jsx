@@ -32,7 +32,7 @@ function InvestigationEvidenceUpload() {
         onClick={() => inputRef.current.click()}
         sx={{
           color: "white",
-          borderColor: "#555",
+          borderColor: "var(--border-color)",
           textTransform: "none",
         }}
       >
@@ -54,7 +54,7 @@ function InvestigationEvidenceUpload() {
           sx={{
             mt: 2,
             p: 2,
-            bgcolor: "#1E1E1E",
+            bgcolor: "var(--bg-surface)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -63,12 +63,12 @@ function InvestigationEvidenceUpload() {
 
           <Box>
 
-            <Typography sx={{color:"#ffffff"}}>
+            <Typography sx={{color: "var(--text-primary)"}}>
               {file.name}
             </Typography>
 
             <Typography
-              sx={{color:"#ffffff", 
+              sx={{color: "var(--text-primary)", 
                 fontSize:13,
               }}
             >

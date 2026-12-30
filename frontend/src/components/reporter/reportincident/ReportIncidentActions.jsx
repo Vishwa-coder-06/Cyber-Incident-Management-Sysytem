@@ -10,11 +10,11 @@ function ReportIncidentActions({ onSubmit, onDraft, loading }) {
         sx={{
           px: 4,
           py: 1.3,
-          color: "#FFFFFF",
-          borderColor: "#777777",
+          color: "var(--text-primary)",
+          borderColor: "var(--border-input)",
           textTransform: "none",
           fontWeight: 600,
-          "&:hover": { borderColor: "#FFFFFF", bgcolor: "#2D2D2D" },
+          "&:hover": { borderColor: "var(--text-primary)", bgcolor: "var(--bg-hover)" },
         }}
       >
         Save Draft

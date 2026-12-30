@@ -1,5 +1,6 @@
 import { Box, Paper, Typography } from "@mui/material";
 import StatusChip from "./StatusChip";
+import { useThemeMode } from "../../../contexts/ThemeContext";
 
 function IncidentCard({
   id,
@@ -10,11 +11,13 @@ function IncidentCard({
   severityColor,
   statusColor,
 }) {
+  const { colors, isDark } = useThemeMode();
   return (
     <Paper
       elevation={0}
       sx={{
-        bgcolor: "#3A3A3A",
+        bgcolor: isDark ? "#3A3A3A" : "#F3F4F6",
+        border: isDark ? "none" : `1px solid ${colors.border}`,
         p: 2.5,
         mb: 2,
         borderRadius: 2,
@@ -28,13 +31,13 @@ function IncidentCard({
         }}
       >
         <Box>
-          <Typography sx={{ color: "#FFFFFF" }}>
+          <Typography sx={{ color: colors.textSecondary, fontSize: 13 }}>
             {id}
           </Typography>
 
          <Typography
               sx={{
-              color: "#FFFFFF",
+              color: colors.textPrimary,
               fontWeight: 600,
              }}
           >
@@ -43,7 +46,7 @@ function IncidentCard({
 
           <Typography
             sx={{
-            color: "#FFFFFF",
+            color: colors.textSecondary,
             fontSize: 14,
             }}
           >

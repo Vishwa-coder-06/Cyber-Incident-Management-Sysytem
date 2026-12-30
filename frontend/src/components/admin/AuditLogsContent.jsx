@@ -31,8 +31,8 @@ function AuditLogsContent() {
   useEffect(() => { fetchLogs(""); }, []);
 
   const fieldStyle = {
-    "& .MuiOutlinedInput-root": { bgcolor: "#2B2B2B", "& fieldset": { borderColor: "#444" } },
-    input: { color: "#FFFFFF" },
+    "& .MuiOutlinedInput-root": { bgcolor: "var(--bg-card)", "& fieldset": { borderColor: "var(--border-color)" } },
+    input: { color: "var(--text-primary)" },
   };
 
   return (
@@ -46,47 +46,47 @@ function AuditLogsContent() {
             if (e.target.value.length === 0 || e.target.value.length >= 2) fetchLogs(e.target.value);
           }}
           sx={fieldStyle}
-          InputProps={{ startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: "#9CA3AF" }} /></InputAdornment> }}
+          InputProps={{ startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: "var(--text-secondary)" }} /></InputAdornment> }}
         />
         <Button
           variant="outlined"
           onClick={() => fetchLogs("")}
-          sx={{ color: "#FFFFFF", borderColor: "#555", textTransform: "none" }}
+          sx={{ color: "var(--text-primary)", borderColor: "var(--border-color)", textTransform: "none" }}
         >
           Refresh
         </Button>
       </Box>
 
-      <Paper sx={{ bgcolor: "#2B2B2B", borderRadius: 2, overflow: "hidden" }}>
+      <Paper sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, overflow: "hidden" }}>
         {loading ? (
           <Box display="flex" justifyContent="center" py={4}><CircularProgress size={28} /></Box>
         ) : logs.length === 0 ? (
-          <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>No audit logs found.</Typography>
+          <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>No audit logs found.</Typography>
         ) : (
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ color: "#9CA3AF" }}>Time</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>User ID</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Action</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Description</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Type</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Time</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>User ID</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Action</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Description</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Type</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {logs.map((log, i) => (
-                <TableRow key={log.id ?? i} hover sx={{ "&:hover": { bgcolor: "#333" } }}>
-                  <TableCell sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                <TableRow key={log.id ?? i} hover sx={{ "&:hover": { bgcolor: "var(--bg-hover)" } }}>
+                  <TableCell sx={{ color: "var(--text-secondary)", fontSize: 13 }}>
                     {log.createdAt ? new Date(log.createdAt).toLocaleString() : "—"}
                   </TableCell>
-                  <TableCell sx={{ color: "#9CA3AF" }}>{log.userId ?? "—"}</TableCell>
-                  <TableCell sx={{ color: "#FFFFFF", fontWeight: 600 }}>{log.action ?? "—"}</TableCell>
-                  <TableCell sx={{ color: "#9CA3AF" }}>{log.description ?? "—"}</TableCell>
+                  <TableCell sx={{ color: "var(--text-secondary)" }}>{log.userId ?? "—"}</TableCell>
+                  <TableCell sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{log.action ?? "—"}</TableCell>
+                  <TableCell sx={{ color: "var(--text-secondary)" }}>{log.description ?? "—"}</TableCell>
                   <TableCell>
                     <Chip
                       label={log.type ?? log.action ?? "—"}
                       size="small"
-                      sx={{ bgcolor: typeColor(log.type ?? log.action), color: "#FFFFFF", fontWeight: 600 }}
+                      sx={{ bgcolor: typeColor(log.type ?? log.action), color: "var(--text-primary)", fontWeight: 600 }}
                     />
                   </TableCell>
                 </TableRow>

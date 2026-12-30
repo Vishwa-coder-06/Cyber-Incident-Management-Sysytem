@@ -19,7 +19,7 @@ function severityChip(severity) {
     <Chip
       label={severity}
       size="small"
-      sx={{ bgcolor: colorMap[s] ?? "#555", color: "#FFFFFF", fontWeight: 600 }}
+      sx={{ bgcolor: colorMap[s] ?? "#555", color: "var(--text-primary)", fontWeight: 600 }}
     />
   );
 }
@@ -44,7 +44,7 @@ function statusChip(status) {
     <Chip
       label={status || "ASSIGNED"}
       size="small"
-      sx={{ bgcolor: bg, color: "#FFFFFF", fontWeight: 600 }}
+      sx={{ bgcolor: bg, color: "var(--text-primary)", fontWeight: 600 }}
     />
   );
 }
@@ -70,14 +70,14 @@ function AssignedIncidentsContent() {
 
   const fieldStyle = {
     "& .MuiOutlinedInput-root": {
-      bgcolor: "#2B2B2B",
-      color: "#FFFFFF",
-      "& fieldset": { borderColor: "#444" },
+      bgcolor: "var(--bg-card)",
+      color: "var(--text-primary)",
+      "& fieldset": { borderColor: "var(--border-color)" },
       "&:hover fieldset": { borderColor: "#6750F5" },
       "&.Mui-focused fieldset": { borderColor: "#6750F5" },
     },
-    "& input::placeholder": { color: "#9CA3AF", opacity: 1 },
-    "& .MuiSvgIcon-root": { color: "#FFFFFF" },
+    "& input::placeholder": { color: "var(--text-secondary)", opacity: 1 },
+    "& .MuiSvgIcon-root": { color: "var(--text-primary)" },
   };
 
   const openIncidentDetails = (incident) => {
@@ -117,26 +117,26 @@ function AssignedIncidentsContent() {
       </Box>
 
       {/* Table */}
-      <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, overflow: "hidden" }}>
+      <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, overflow: "hidden" }}>
         {loading ? (
           <Box display="flex" justifyContent="center" py={4}>
             <CircularProgress size={28} />
           </Box>
         ) : incidents.length === 0 ? (
-          <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+          <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>
             No assigned incidents found.
           </Typography>
         ) : (
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ color: "#9CA3AF" }}>ID</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Title</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>System</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Severity</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Status</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Assigned</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Actions</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>ID</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Title</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>System</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Severity</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Status</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Assigned</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Actions</TableCell>
               </TableRow>
             </TableHead>
 
@@ -150,21 +150,21 @@ function AssignedIncidentsContent() {
                   <TableRow
                     key={id}
                     hover
-                    sx={{ cursor: "pointer", "&:hover": { bgcolor: "#333333" } }}
+                    sx={{ cursor: "pointer", "&:hover": { bgcolor: "var(--bg-hover)" } }}
                     onClick={() => openIncidentDetails(incident)}
                   >
-                    <TableCell sx={{ color: "#9CA3AF" }}>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>
                       #INC-{id}
                     </TableCell>
-                    <TableCell sx={{ color: "#FFFFFF", fontWeight: 600 }}>
+                    <TableCell sx={{ color: "var(--text-primary)", fontWeight: 600 }}>
                       {incident.title}
                     </TableCell>
-                    <TableCell sx={{ color: "#9CA3AF" }}>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>
                       {incident.affectedSystem ?? incident.category ?? "—"}
                     </TableCell>
                     <TableCell>{severityChip(incident.severity)}</TableCell>
                     <TableCell>{statusChip(incident.status)}</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF" }}>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>
                       {timeAgo(incident.assignedAt ?? incident.createdAt)}
                     </TableCell>
                     <TableCell onClick={(e) => e.stopPropagation()}>
@@ -172,7 +172,7 @@ function AssignedIncidentsContent() {
                         <Button
                           size="small" variant="outlined"
                           onClick={() => openInvestigation(incident)}
-                          sx={{ color: "#FFFFFF", borderColor: "#555", textTransform: "none",
+                          sx={{ color: "var(--text-primary)", borderColor: "var(--border-color)", textTransform: "none",
                             "&:hover": { borderColor: "#6750F5" } }}
                         >
                           Investigate

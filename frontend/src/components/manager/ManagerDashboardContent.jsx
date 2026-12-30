@@ -38,8 +38,8 @@ function ManagerDashboardContent() {
       {/* Summary Cards */}
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 4 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-            <Typography sx={{color:"#9CA3AF"}}>Open incidents</Typography>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+            <Typography sx={{color: "var(--text-secondary)"}}>Open incidents</Typography>
             <Typography variant="h3" sx={{ color: "#3B82F6", fontWeight: 700 }}>
               {data?.openIncidents ?? "—"}
             </Typography>
@@ -47,8 +47,8 @@ function ManagerDashboardContent() {
         </Grid>
 
         <Grid size={{ xs: 12, md: 4 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-            <Typography sx={{color:"#9CA3AF"}}>MTTR (avg)</Typography>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+            <Typography sx={{color: "var(--text-secondary)"}}>MTTR (avg)</Typography>
             <Typography variant="h3" sx={{ color: "#F59E0B", fontWeight: 700 }}>
               {data?.mttr != null
                 ? (String(data.mttr).endsWith("h") ? data.mttr : `${data.mttr}h`)
@@ -58,8 +58,8 @@ function ManagerDashboardContent() {
         </Grid>
 
         <Grid size={{ xs: 12, md: 4 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-            <Typography sx={{color:"#9CA3AF"}}>Resolved today</Typography>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+            <Typography sx={{color: "var(--text-secondary)"}}>Resolved today</Typography>
             <Typography variant="h3" sx={{ color: "#22C55E", fontWeight: 700 }}>
               {data?.resolvedToday ?? "—"}
             </Typography>
@@ -72,13 +72,13 @@ function ManagerDashboardContent() {
 
         {/* Analyst Workload */}
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2, height: "100%" }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2, height: "100%" }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               Analyst Workload
             </Typography>
 
             {workload.length === 0 ? (
-              <Typography sx={{ color: "#9CA3AF" }}>No workload data.</Typography>
+              <Typography sx={{ color: "var(--text-secondary)" }}>No workload data.</Typography>
             ) : (
               workload.map((analyst) => {
                 const count = analyst.assignmentCount ?? analyst.activeCount ?? analyst.count ?? 0;
@@ -88,8 +88,8 @@ function ManagerDashboardContent() {
                 return (
                   <Box key={analyst.analystId ?? name} sx={{ mb: 4 }}>
                     <Box display="flex" justifyContent="space-between" mb={1}>
-                      <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>{name}</Typography>
-                      <Typography sx={{color:"#9CA3AF"}}>{count}</Typography>
+                      <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{name}</Typography>
+                      <Typography sx={{color: "var(--text-secondary)"}}>{count}</Typography>
                     </Box>
                     <LinearProgress
                       variant="determinate"
@@ -108,30 +108,30 @@ function ManagerDashboardContent() {
 
         {/* Unassigned Incidents */}
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2, height: "100%" }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2, height: "100%" }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               Unassigned Incidents
             </Typography>
 
             {unassigned.length === 0 ? (
-              <Typography sx={{ color: "#9CA3AF" }}>No unassigned incidents.</Typography>
+              <Typography sx={{ color: "var(--text-secondary)" }}>No unassigned incidents.</Typography>
             ) : (
               unassigned.map((incident) => {
                 const id = incident.incidentId ?? incident.id;
                 const sev = (incident.severity || "").toUpperCase();
                 return (
                   <Box key={id} sx={{ mb: 3 }}>
-                    <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                    <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>
                       #INC-{id}
                     </Typography>
                     <Box display="flex" justifyContent="space-between" alignItems="center" mt={1}>
-                      <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>
+                      <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>
                         {incident.title}
                       </Typography>
                       <Chip
                         label={incident.severity}
                         size="small"
-                        sx={{ bgcolor: SEV_COLORS[sev] ?? "#555", color: "#FFFFFF" }}
+                        sx={{ bgcolor: SEV_COLORS[sev] ?? "#555", color: "var(--text-primary)" }}
                       />
                     </Box>
                     <Divider sx={{ mt: 2, bgcolor: "#444" }} />
@@ -144,7 +144,7 @@ function ManagerDashboardContent() {
               fullWidth variant="outlined"
               onClick={() => navigate("/manager/incident-queue")}
               sx={{
-                color: "#FFFFFF", borderColor: "#555", textTransform: "none", py: 1.2,
+                color: "var(--text-primary)", borderColor: "var(--border-color)", textTransform: "none", py: 1.2,
                 "&:hover": { borderColor: "#6C3CE9" },
               }}
             >

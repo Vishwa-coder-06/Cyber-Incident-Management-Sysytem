@@ -40,17 +40,17 @@ function WorkloadContent() {
       {/* Summary */}
       <Grid container spacing={3} sx={{ mb: 3 }}>
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 4 }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>Total Analysts</Typography>
-            <Typography variant="h2" sx={{ color: "#FFFFFF", fontWeight: 700, mt: 1 }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 4 }}>
+            <Typography sx={{ color: "var(--text-secondary)", fontSize: 14 }}>Total Analysts</Typography>
+            <Typography variant="h2" sx={{ color: "var(--text-primary)", fontWeight: 700, mt: 1 }}>
               {data?.totalAnalysts ?? analysts.length}
             </Typography>
           </Paper>
         </Grid>
 
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 4 }}>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>Avg Active Incidents</Typography>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 4 }}>
+            <Typography sx={{ color: "var(--text-secondary)", fontSize: 14 }}>Avg Active Incidents</Typography>
             <Typography variant="h2" sx={{ color: "#F59E0B", fontWeight: 700, mt: 1 }}>
               {avgWorkload}
             </Typography>
@@ -59,13 +59,13 @@ function WorkloadContent() {
       </Grid>
 
       {/* Workload by Analyst */}
-      <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 4 }}>
-        <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 5 }}>
+      <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 4 }}>
+        <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 5 }}>
           Workload by Analyst
         </Typography>
 
         {analysts.length === 0 ? (
-          <Typography sx={{ color: "#9CA3AF" }}>No analyst data available.</Typography>
+          <Typography sx={{ color: "var(--text-secondary)" }}>No analyst data available.</Typography>
         ) : (
           analysts.map((analyst) => {
             const count = analyst.activeIncidents ?? analyst.assignmentCount ?? analyst.activeCount ?? analyst.count ?? 0;
@@ -78,7 +78,7 @@ function WorkloadContent() {
             return (
               <Box key={analyst.analystId ?? name} sx={{ mb: 5 }}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 600, fontSize: 18 }}>
+                  <Typography sx={{ color: "var(--text-primary)", fontWeight: 600, fontSize: 18 }}>
                     {name}
                   </Typography>
                   <Box sx={{ display: "flex", gap: 1 }}>
@@ -90,7 +90,7 @@ function WorkloadContent() {
                     <Chip
                       label={label}
                       size="small"
-                      sx={{ bgcolor: chipColor, color: "#FFFFFF", fontWeight: 600 }}
+                      sx={{ bgcolor: chipColor, color: "var(--text-primary)", fontWeight: 600 }}
                     />
                   </Box>
                 </Box>

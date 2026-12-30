@@ -250,19 +250,19 @@ function ResolutionContent() {
   // Styling ensuring strong visibility in normal, focused, and disabled/read-only states
   const fieldStyle = {
     "& .MuiOutlinedInput-root": {
-      bgcolor: "#1E1E1E",
-      color: "#FFFFFF",
+      bgcolor: "var(--bg-surface)",
+      color: "var(--text-primary)",
       borderRadius: 1.5,
-      "& fieldset": { borderColor: "#444" },
+      "& fieldset": { borderColor: "var(--border-color)" },
       "&:hover fieldset": { borderColor: "#1565C0" },
       "&.Mui-focused fieldset": { borderColor: "#1565C0" },
       "&.Mui-disabled": {
-        bgcolor: "#1E1E1E",
-        "& fieldset": { borderColor: "#333" },
+        bgcolor: "var(--bg-surface)",
+        "& fieldset": { borderColor: "var(--border-color)" },
       },
     },
     "& .MuiInputBase-input": {
-      color: "#FFFFFF",
+      color: "var(--text-primary)",
     },
     "& .MuiInputBase-input.Mui-disabled": {
       color: "#FFFFFF !important",
@@ -276,16 +276,16 @@ function ResolutionContent() {
       color: "#FFFFFF !important",
       WebkitTextFillColor: "#FFFFFF !important",
     },
-    "& input::placeholder": { color: "#9CA3AF", opacity: 1 },
-    "& textarea::placeholder": { color: "#9CA3AF", opacity: 1 },
-    "& .MuiSvgIcon-root": { color: "#FFFFFF" },
+    "& input::placeholder": { color: "var(--text-secondary)", opacity: 1 },
+    "& textarea::placeholder": { color: "var(--text-secondary)", opacity: 1 },
+    "& .MuiSvgIcon-root": { color: "var(--text-primary)" },
   };
 
   if (loading) {
     return (
       <Box display="flex" justifyContent="center" alignItems="center" py={10} gap={2}>
         <CircularProgress size={32} sx={{ color: "#1565C0" }} />
-        <Typography sx={{ color: "#9CA3AF" }}>Loading incident resolution data...</Typography>
+        <Typography sx={{ color: "var(--text-secondary)" }}>Loading incident resolution data...</Typography>
       </Box>
     );
   }
@@ -293,17 +293,17 @@ function ResolutionContent() {
   if (!incidentId) {
     return (
       <Box sx={{ maxWidth: 800, mx: "auto", py: 6, textAlign: "center" }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 4, borderRadius: 2 }}>
-          <Typography variant="h6" sx={{ color: "#FFFFFF", mb: 2 }}>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 4, borderRadius: 2 }}>
+          <Typography variant="h6" sx={{ color: "var(--text-primary)", mb: 2 }}>
             No Incident Selected
           </Typography>
-          <Typography sx={{ color: "#9CA3AF", mb: 3 }}>
+          <Typography sx={{ color: "var(--text-secondary)", mb: 3 }}>
             Please select an assigned incident from the incidents list or investigation workspace.
           </Typography>
           <Button
             variant="outlined"
             onClick={() => navigate("/analyst/incidents")}
-            sx={{ color: "#FFFFFF", borderColor: "#555", textTransform: "none" }}
+            sx={{ color: "var(--text-primary)", borderColor: "var(--border-color)", textTransform: "none" }}
           >
             ← View Assigned Incidents
           </Button>
@@ -328,15 +328,15 @@ function ResolutionContent() {
               size="small"
               startIcon={<ArrowBackIcon />}
               onClick={() => navigate(`/analyst/investigation/${incidentId}`, { state: { incidentId, incidentTitle: title } })}
-              sx={{ color: "#9CA3AF", borderColor: "#444", textTransform: "none" }}
+              sx={{ color: "var(--text-secondary)", borderColor: "var(--border-color)", textTransform: "none" }}
             >
               Investigation
             </Button>
             <Box>
-              <Typography variant="h5" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+              <Typography variant="h5" sx={{ color: "var(--text-primary)", fontWeight: 700 }}>
                 Incident Resolution
               </Typography>
-              <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+              <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>
                 #INC-{incidentId} — {title}
               </Typography>
             </Box>
@@ -402,11 +402,11 @@ function ResolutionContent() {
           {/* ─── LEFT COLUMN: Narrative & Steps ─── */}
           <Grid size={{ xs: 12, md: 7 }}>
             {/* Resolution Summary */}
-            <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, mb: 3 }}>
-              <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 1 }}>
+            <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, mb: 3 }}>
+              <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 1 }}>
                 Resolution Summary
               </Typography>
-              <Typography sx={{ color: "#9CA3AF", fontSize: 13, mb: 2 }}>
+              <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mb: 2 }}>
                 Provide a comprehensive overview of how this incident was mitigated and resolved.
               </Typography>
 
@@ -423,9 +423,9 @@ function ResolutionContent() {
             </Paper>
 
             {/* Ordered Resolution Steps */}
-            <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, mb: 3 }}>
+            <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, mb: 3 }}>
               <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
-                <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+                <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700 }}>
                   Ordered Resolution Steps
                 </Typography>
                 {!isResolved && (
@@ -439,7 +439,7 @@ function ResolutionContent() {
                   </Button>
                 )}
               </Box>
-              <Typography sx={{ color: "#9CA3AF", fontSize: 13, mb: 2.5 }}>
+              <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mb: 2.5 }}>
                 Numbered sequence of execution steps followed during containment and remediation.
               </Typography>
 
@@ -451,7 +451,7 @@ function ResolutionContent() {
                       height: 28,
                       borderRadius: "50%",
                       bgcolor: "#1565C0",
-                      color: "#FFFFFF",
+                      color: "var(--text-primary)",
                       display: "flex",
                       justifyContent: "center",
                       alignItems: "center",
@@ -475,7 +475,7 @@ function ResolutionContent() {
                   {!isResolved && steps.length > 1 && (
                     <IconButton
                       onClick={() => handleRemoveStep(index)}
-                      sx={{ color: "#9CA3AF", "&:hover": { color: "#EF4444" }, mt: 0.5 }}
+                      sx={{ color: "var(--text-secondary)", "&:hover": { color: "#EF4444" }, mt: 0.5 }}
                     >
                       <DeleteIcon fontSize="small" />
                     </IconButton>
@@ -485,11 +485,11 @@ function ResolutionContent() {
             </Paper>
 
             {/* Root Cause */}
-            <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-              <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 1 }}>
+            <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+              <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 1 }}>
                 Identified Root Cause
               </Typography>
-              <Typography sx={{ color: "#9CA3AF", fontSize: 13, mb: 2 }}>
+              <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mb: 2 }}>
                 The underlying vulnerability, configuration error, or trigger that allowed the incident.
               </Typography>
 
@@ -509,17 +509,17 @@ function ResolutionContent() {
           {/* ─── RIGHT COLUMN: Ground Truth Classification & Lessons Learned ─── */}
           <Grid size={{ xs: 12, md: 5 }}>
             {/* Analyst Final Ground-Truth Labels */}
-            <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, mb: 3 }}>
-              <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 1 }}>
+            <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, mb: 3 }}>
+              <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 1 }}>
                 Final Classification
               </Typography>
-              <Typography sx={{ color: "#9CA3AF", fontSize: 13, mb: 2.5 }}>
+              <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mb: 2.5 }}>
                 Confirmed analyst ground-truth labels used for auditing and future AI training pipelines.
               </Typography>
 
               {/* Final Attack Type Dropdown */}
               <Box mb={2.5}>
-                <Typography sx={{ color: "#D1D5DB", fontSize: 14, fontWeight: 600, mb: 0.8 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 14, fontWeight: 600, mb: 0.8 }}>
                   Final Attack Type (Ground Truth)
                 </Typography>
                 <TextField
@@ -558,7 +558,7 @@ function ResolutionContent() {
 
               {/* Final Severity */}
               <Box mb={2.5}>
-                <Typography sx={{ color: "#D1D5DB", fontSize: 14, fontWeight: 600, mb: 0.8 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 14, fontWeight: 600, mb: 0.8 }}>
                   Final Severity (Analyst Confirmed)
                 </Typography>
                 <TextField
@@ -580,11 +580,11 @@ function ResolutionContent() {
                 </TextField>
               </Box>
 
-              <Divider sx={{ borderColor: "#444", my: 2.5 }} />
+              <Divider sx={{ borderColor: "var(--border-color)", my: 2.5 }} />
 
               {/* Lessons Learned */}
               <Box>
-                <Typography sx={{ color: "#D1D5DB", fontSize: 14, fontWeight: 600, mb: 0.8 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 14, fontWeight: 600, mb: 0.8 }}>
                   Lessons Learned & Preventive Advice
                 </Typography>
                 <TextField
@@ -601,13 +601,13 @@ function ResolutionContent() {
             </Paper>
 
             {/* Action Card */}
-            <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
+            <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
               {!isResolved ? (
                 <>
-                  <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 1 }}>
+                  <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 1 }}>
                     Finalize & Close
                   </Typography>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 13, mb: 3 }}>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mb: 3 }}>
                     Submitting resolution marks the incident as RESOLVED, persists ground-truth labels, and updates the timeline.
                   </Typography>
 
@@ -620,7 +620,7 @@ function ResolutionContent() {
                     startIcon={submitting ? <CircularProgress size={18} color="inherit" /> : <TaskAltIcon />}
                     sx={{
                       bgcolor: "#16A34A",
-                      color: "#FFFFFF",
+                      color: "var(--text-primary)",
                       py: 1.4,
                       fontWeight: 700,
                       textTransform: "none",
@@ -633,10 +633,10 @@ function ResolutionContent() {
                 </>
               ) : (
                 <>
-                  <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 1 }}>
+                  <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 1 }}>
                     Post-Resolution Pipeline
                   </Typography>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 13, mb: 2.5 }}>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mb: 2.5 }}>
                     Convert confirmed resolution findings into organizational knowledge or stage as curated AI training data.
                   </Typography>
 
@@ -700,13 +700,13 @@ function ResolutionContent() {
                       {trainingStaged ? "Staged for AI Training ✓" : "Stage for AI Training Data"}
                     </Button>
 
-                    <Divider sx={{ borderColor: "#444", my: 1 }} />
+                    <Divider sx={{ borderColor: "var(--border-color)", my: 1 }} />
 
                     <Button
                       fullWidth
                       variant="outlined"
                       onClick={() => navigate("/analyst/assigned-incidents")}
-                      sx={{ color: "#9CA3AF", borderColor: "#444", textTransform: "none", py: 1.1 }}
+                      sx={{ color: "var(--text-secondary)", borderColor: "var(--border-color)", textTransform: "none", py: 1.1 }}
                     >
                       ← Back to Assigned Incidents
                     </Button>

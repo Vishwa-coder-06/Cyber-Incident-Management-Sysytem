@@ -91,8 +91,8 @@ function SettingsContent() {
     <Box>
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 2 }}>
         <Box>
-          <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>{title}</Typography>
-          <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>{desc}</Typography>
+          <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{title}</Typography>
+          <Typography sx={{ color: "var(--text-secondary)", fontSize: 14 }}>{desc}</Typography>
         </Box>
         <Switch checked={!!settings[field]} onChange={set(field)} />
       </Box>
@@ -109,8 +109,8 @@ function SettingsContent() {
       <Grid container spacing={3}>
         {/* Security */}
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, height: "100%" }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, height: "100%" }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               Security Settings
             </Typography>
 
@@ -119,8 +119,8 @@ function SettingsContent() {
             <Box>
               <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", py: 2 }}>
                 <Box>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>Session timeout (minutes)</Typography>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>Auto logout after inactivity</Typography>
+                  <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>Session timeout (minutes)</Typography>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 14 }}>Auto logout after inactivity</Typography>
                 </Box>
                 <TextField
                   size="small"
@@ -129,8 +129,8 @@ function SettingsContent() {
                   onChange={(e) => setSettings((p) => ({ ...p, sessionTimeout: Number(e.target.value) }))}
                   sx={{
                     width: 70,
-                    "& .MuiOutlinedInput-root": { bgcolor: "#374151", "& fieldset": { borderColor: "#444" } },
-                    "& input": { color: "#FFFFFF", textAlign: "center" },
+                    "& .MuiOutlinedInput-root": { bgcolor: "#374151", "& fieldset": { borderColor: "var(--border-color)" } },
+                    "& input": { color: "var(--text-primary)", textAlign: "center" },
                   }}
                 />
               </Box>
@@ -143,8 +143,8 @@ function SettingsContent() {
 
         {/* Notifications */}
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, height: "100%" }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, height: "100%" }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               Notification Settings
             </Typography>
             <ToggleRow title="Email notifications" desc="Send email on assignment and resolution" field="emailNotifications" />
@@ -155,8 +155,8 @@ function SettingsContent() {
 
         {/* AI */}
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               AI Analysis Settings
             </Typography>
             <ToggleRow title="Auto analyze on submission" desc="Run AI automatically" field="autoAnalyzeOnSubmission" />
@@ -167,8 +167,8 @@ function SettingsContent() {
 
         {/* System Info */}
         <Grid size={{ xs: 12, md: 6 }}>
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               System Information
             </Typography>
             {[
@@ -179,7 +179,7 @@ function SettingsContent() {
             ].map(([label, value], index, arr) => (
               <Box key={label}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", py: 2 }}>
-                  <Typography sx={{ color: "#9CA3AF" }}>{label}</Typography>
+                  <Typography sx={{ color: "var(--text-secondary)" }}>{label}</Typography>
                   <Typography sx={{ color: (value === "Healthy" || value === "Connected" || value === "Online") ? "#22C55E" : "#FFFFFF", fontWeight: 600 }}>
                     {value}
                   </Typography>

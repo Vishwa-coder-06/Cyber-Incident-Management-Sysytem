@@ -7,8 +7,10 @@ import {
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import { useRef, useState } from "react";
+import { useThemeMode } from "../../../contexts/ThemeContext";
 
 function EvidenceUpload() {
+  const { colors } = useThemeMode();
   const fileInputRef = useRef(null);
   const [files, setFiles] = useState([]);
 
@@ -24,7 +26,7 @@ function EvidenceUpload() {
     <Box>
       <Typography
         sx={{
-          color: "#FFFFFF",
+          color: colors.textPrimary,
           fontSize: 15,
           fontWeight: 600,
           mb: 1,
@@ -40,8 +42,8 @@ function EvidenceUpload() {
         variant="outlined"
         sx={{
           height: 180,
-          bgcolor: "#1E1E1E",
-          border: "2px dashed #555555",
+          bgcolor: colors.surfaceBg,
+          border: `2px dashed ${colors.inputBorder}`,
           borderRadius: 2,
 
           display: "flex",
@@ -55,7 +57,7 @@ function EvidenceUpload() {
 
           "&:hover": {
             borderColor: "#1565C0",
-            bgcolor: "#242424",
+            bgcolor: colors.hoverBg,
           },
         }}
       >

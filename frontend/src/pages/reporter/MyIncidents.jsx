@@ -1,13 +1,15 @@
 import { Box, Typography } from "@mui/material";
 import MyIncidentsContent from "../../components/reporter/MyIncidentsContent";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 function MyIncidents() {
+  const { colors } = useThemeMode();
   return (
     <Box>
       <Typography
         variant="h4"
         sx={{
-          color: "#FFFFFF",
+          color: colors.textPrimary,
           fontWeight: 700,
         }}
       >
@@ -16,7 +18,7 @@ function MyIncidents() {
 
       <Typography
         sx={{
-          color: "#9CA3AF",
+          color: colors.textSecondary,
           mb: 4,
         }}
       >

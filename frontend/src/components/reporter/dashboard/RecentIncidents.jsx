@@ -3,6 +3,7 @@ import { Box, Button, Paper, Typography, CircularProgress } from "@mui/material"
 import IncidentCard from "./IncidentCard";
 import { useNavigate } from "react-router-dom";
 import { getMyIncidents } from "../../../services/incidentService";
+import { useThemeMode } from "../../../contexts/ThemeContext";
 
 const SEVERITY_COLORS = {
   CRITICAL: "#EF4444",
@@ -21,6 +22,7 @@ const STATUS_COLORS = {
 
 function RecentIncidents() {
   const navigate = useNavigate();
+  const { colors } = useThemeMode();
   const [incidents, setIncidents] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -34,10 +36,10 @@ function RecentIncidents() {
   return (
     <Paper
       elevation={0}
-      sx={{ bgcolor: "#2D2D2D", p: 3, borderRadius: 2 }}
+      sx={{ bgcolor: colors.cardAltBg, border: `1px solid ${colors.border}`, p: 3, borderRadius: 2 }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", mb: 3 }}>
-        <Typography variant="h5" fontWeight={700} sx={{ color: "white" }}>
+        <Typography variant="h5" fontWeight={700} sx={{ color: colors.textPrimary }}>
           Recent Incidents
         </Typography>
 

@@ -1,13 +1,15 @@
 import { Box, Typography } from "@mui/material";
+import { useThemeMode } from "../../../contexts/ThemeContext";
 
 function DashboardHeader() {
+  const { colors } = useThemeMode();
   return (
     <Box sx={{ mb: 4 }}>
       <Typography
         variant="h4"
         sx={{
           fontWeight: 700,
-          color: "#FFFFFF",
+          color: colors.textPrimary,
           mb: 1,
         }}
       >
@@ -16,7 +18,7 @@ function DashboardHeader() {
 
       <Typography
         sx={{
-          color: "#9CA3AF",
+          color: colors.textSecondary,
           fontSize: 16,
         }}
       >

@@ -1,19 +1,21 @@
 import { Paper, Typography } from "@mui/material";
+import { useThemeMode } from "../../../contexts/ThemeContext";
 
 function SummaryCard({ title, value, color }) {
+  const { colors } = useThemeMode();
   return (
     <Paper
       elevation={0}
       sx={{
-        bgcolor: "#2D2D2D",
-        border: "1px solid #3A3A3A",
+        bgcolor: colors.cardAltBg,
+        border: `1px solid ${colors.border}`,
         borderRadius: 2,
         p: 3,
       }}
     >
       <Typography
         sx={{
-          color: "#9CA3AF",
+          color: colors.textSecondary,
           fontSize: 14,
           mb: 1,
         }}

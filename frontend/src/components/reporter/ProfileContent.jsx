@@ -19,6 +19,7 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../contexts/AuthContext";
+import { useThemeMode } from "../../contexts/ThemeContext";
 import { getMe, updateMe, changePassword, uploadMyPhoto, getProfileStats } from "../../services/userService";
 import UserAvatar from "../common/UserAvatar";
 
@@ -32,6 +33,7 @@ const ROLE_COLORS = {
 function ProfileContent({ accentColor }) {
   const navigate = useNavigate();
   const { user, logout, refreshUser } = useAuth();
+  const { colors } = useThemeMode();
   const fileInputRef = useRef(null);
 
   const [profile, setProfile] = useState(null);
@@ -186,32 +188,32 @@ function ProfileContent({ accentColor }) {
 
  const fieldStyle = {
   "& .MuiOutlinedInput-root": {
-    bgcolor: "#1E1E1E",
-    "& fieldset": { borderColor: "#444" },
+    bgcolor: "var(--bg-surface)",
+    "& fieldset": { borderColor: "var(--border-color)" },
     "&:hover fieldset": { borderColor: themeColor },
     "&.Mui-focused fieldset": { borderColor: themeColor },
     
     // Fix text color for input container when disabled
     "&.Mui-disabled": {
-      "& fieldset": { borderColor: "#444" }, // Keeps the dark border
+      "& fieldset": { borderColor: "var(--border-color)" }, // Keeps the dark border
     }
   },
   
   // Normal input style
-  "& input": { color: "#FFFFFF" },
+  "& input": { color: "var(--text-primary)" },
   
   // Fix text color for specific disabled text input tag
   "& .MuiInputBase-input.Mui-disabled": {
-    color: "#FFFFFF", 
+    color: "var(--text-primary)", 
     WebkitTextFillColor: "#FFFFFF", // Overrides browser defaults
   },
   
   // Normal label style
-  "& label": { color: "#9CA3AF" },
+  "& label": { color: "var(--text-secondary)" },
   
   // Fix text color for the label when disabled
   "& .MuiInputLabel-root.Mui-disabled": {
-    color: "#9CA3AF", 
+    color: "var(--text-secondary)", 
   },
 };
 
@@ -239,12 +241,12 @@ function ProfileContent({ accentColor }) {
         <Paper
           elevation={0}
           sx={{
-            bgcolor: "#2B2B2B",
+            bgcolor: colors.cardBg,
             borderRadius: 3,
             p: { xs: 3, sm: 5 },
             textAlign: "center",
             position: "relative",
-            border: "1px solid #3A3A3A",
+            border: `1px solid ${colors.border}`,
           }}
         >
           {/* Avatar Section */}
@@ -277,12 +279,12 @@ function ProfileContent({ accentColor }) {
               startIcon={uploadingPhoto ? <CircularProgress size={14} color="inherit" /> : <PhotoCameraIcon />}
               onClick={() => fileInputRef.current?.click()}
               sx={{
-                color: "#FFFFFF",
-                borderColor: "#555555",
+                color: colors.textPrimary,
+                borderColor: colors.inputBorder,
                 textTransform: "none",
                 fontSize: 13,
                 px: 2, py: 0.6,
-                "&:hover": { borderColor: themeColor, color: themeColor, bgcolor: "rgba(255,255,255,0.05)" },
+                "&:hover": { borderColor: themeColor, color: themeColor, bgcolor: colors.hoverBg },
               }}
             >
               {uploadingPhoto ? "Uploading..." : hasPhoto ? "Change Profile Picture" : "Add Profile Picture"}
@@ -290,7 +292,7 @@ function ProfileContent({ accentColor }) {
           </Box>
 
           {/* Name & Role Badge */}
-          <Typography variant="h4" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 1 }}>
+          <Typography variant="h4" sx={{ color: colors.textPrimary, fontWeight: 700, mb: 1 }}>
             {fullName}
           </Typography>
 
@@ -298,15 +300,15 @@ function ProfileContent({ accentColor }) {
             <Chip
               label={role}
               size="small"
-              sx={{ bgcolor: themeColor, color: "#FFFFFF", fontWeight: 700, px: 1 }}
+              sx={{ bgcolor: themeColor, color: "var(--text-primary)", fontWeight: 700, px: 1 }}
             />
-            <Typography sx={{ color: "#9CA3AF", fontSize: 15 }}>
+            <Typography sx={{ color: colors.textSecondary, fontSize: 15 }}>
               {profile?.department ?? "Security Team"}
             </Typography>
           </Box>
 
           {profile?.email && (
-            <Typography sx={{ color: "#9CA3AF", fontSize: 14, mb: 4 }}>
+            <Typography sx={{ color: colors.textSecondary, fontSize: 14, mb: 4 }}>
               {profile.email} {profile?.phone ? `· ${profile.phone}` : ""}
             </Typography>
           )}
@@ -318,20 +320,20 @@ function ProfileContent({ accentColor }) {
                 <Paper
                   elevation={0}
                   sx={{
-                    bgcolor: "#1E1E1E",
+                    bgcolor: colors.surfaceBg,
                     p: 2.5,
                     borderRadius: 2,
-                    border: "1px solid #333333",
+                    border: `1px solid ${colors.border}`,
                     textAlign: "center",
                   }}
                 >
                   <Box display="flex" justifyContent="center" alignItems="center" gap={1} mb={0.5}>
                     {getStatIcon(stats.primaryLabel)}
-                    <Typography sx={{ color: "#9CA3AF", fontSize: 13, fontWeight: 600 }}>
+                    <Typography sx={{ color: colors.textSecondary, fontSize: 13, fontWeight: 600 }}>
                       {stats.primaryLabel}
                     </Typography>
                   </Box>
-                  <Typography variant="h3" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+                  <Typography variant="h3" sx={{ color: colors.textPrimary, fontWeight: 700 }}>
                     {stats.primaryCount}
                   </Typography>
                 </Paper>
@@ -342,20 +344,20 @@ function ProfileContent({ accentColor }) {
                   <Paper
                     elevation={0}
                     sx={{
-                      bgcolor: "#1E1E1E",
+                      bgcolor: colors.surfaceBg,
                       p: 2.5,
                       borderRadius: 2,
-                      border: "1px solid #333333",
+                      border: `1px solid ${colors.border}`,
                       textAlign: "center",
                     }}
                   >
                     <Box display="flex" justifyContent="center" alignItems="center" gap={1} mb={0.5}>
                       {getStatIcon(stats.secondaryLabel)}
-                      <Typography sx={{ color: "#9CA3AF", fontSize: 13, fontWeight: 600 }}>
+                      <Typography sx={{ color: colors.textSecondary, fontSize: 13, fontWeight: 600 }}>
                         {stats.secondaryLabel}
                       </Typography>
                     </Box>
-                    <Typography variant="h3" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+                    <Typography variant="h3" sx={{ color: colors.textPrimary, fontWeight: 700 }}>
                       {stats.secondaryCount}
                     </Typography>
                   </Paper>
@@ -365,14 +367,14 @@ function ProfileContent({ accentColor }) {
           )}
 
           {/* ─── ACTION BUTTONS ─── */}
-          <Box display="flex" flexDirection={{ xs: "column", sm: "row" }}  justifyContent="center" sx={{ mt: 5, pt: 3, borderTop: "1px solid #333333" }}>
+          <Box display="flex" flexDirection={{ xs: "column", sm: "row" }}  justifyContent="center" sx={{ mt: 5, pt: 3, borderTop: `1px solid ${colors.border}` }}>
             <Button
               variant="contained"
               startIcon={<EditIcon />}
               onClick={() => setEditDialogOpen(true)}
               sx={{
                 bgcolor: themeColor,
-                color: "#FFFFFF",
+                color: "var(--text-primary)",
                 textTransform: "none",
                 fontWeight: 600,
                 px: 3, py: 1,
@@ -388,8 +390,8 @@ function ProfileContent({ accentColor }) {
               startIcon={<LockIcon />}
               onClick={() => setPassDialogOpen(true)}
               sx={{
-                color: "#FFFFFF",
-                borderColor: "#555555",
+                color: "var(--text-primary)",
+                borderColor: "var(--border-color)",
                 textTransform: "none",
                 fontWeight: 600,
                 px: 3, py: 1,
@@ -426,16 +428,16 @@ function ProfileContent({ accentColor }) {
         onClose={() => setEditDialogOpen(false)}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { bgcolor: "#1F1F1F", color: "#FFFFFF", borderRadius: 2 } }}
+        PaperProps={{ sx: { bgcolor: "var(--bg-dialog)", color: "var(--text-primary)", borderRadius: 2 } }}
       >
-        <DialogTitle sx={{display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333", py: 2 ,bgcolor : "#1E1E1E" }}>
-          <Typography variant="h6" fontWeight={700} sx = {{color:"#9CA3AF"}}>
+        <DialogTitle sx={{display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-color)", py: 2 ,bgcolor : "#1E1E1E" }}>
+          <Typography variant="h6" fontWeight={700} sx = {{color: "var(--text-secondary)"}}>
             Edit Personal Information
           </Typography>
-          <IconButton onClick={() => setEditDialogOpen(false)}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
+          <IconButton onClick={() => setEditDialogOpen(false)}><CloseIcon sx={{ color: "var(--text-secondary)" }} /></IconButton>
         </DialogTitle>
 
-        <DialogContent sx={{ py: 1, display: "flex", flexDirection: "column", gap: 2 , bgcolor: "#1E1E1E" ,pt: '16px !important'  }}>
+        <DialogContent sx={{ py: 1, display: "flex", flexDirection: "column", gap: 2 , bgcolor: "var(--bg-surface)" ,pt: '16px !important'  }}>
           <Grid container spacing={2} mt={2}>
             <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
@@ -504,8 +506,8 @@ function ProfileContent({ accentColor }) {
           
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, pb: 2.5, borderTop: "1px solid #333", pt: 2 , bgcolor: "#1E1E1E" }}>
-          <Button onClick={() => setEditDialogOpen(false)} sx={{ color: "#9CA3AF", textTransform: "none" }}>
+        <DialogActions sx={{ px: 3, pb: 2.5, borderTop: "1px solid var(--border-color)", pt: 2 , bgcolor: "var(--bg-surface)" }}>
+          <Button onClick={() => setEditDialogOpen(false)} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>
             Cancel
           </Button>
           <Button
@@ -526,16 +528,16 @@ function ProfileContent({ accentColor }) {
         onClose={() => setPassDialogOpen(false)}
         maxWidth="xs"
         fullWidth
-        PaperProps={{ sx: { bgcolor: "#1E1E1E", color: "#FFFFFF", borderRadius: 2 } }}
+        PaperProps={{ sx: { bgcolor: "var(--bg-surface)", color: "var(--text-primary)", borderRadius: 2 } }}
       >
-        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333", py:2 , bgcolor:"#1E1E1E" }}>
-          <Typography variant="h6" fontWeight={700} sx={{color:"#9CA3AF"}}>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-color)", py:2 , bgcolor: "var(--bg-surface)" }}>
+          <Typography variant="h6" fontWeight={700} sx={{color: "var(--text-secondary)"}}>
             Change Password
           </Typography>
-          <IconButton onClick={() => setPassDialogOpen(false)}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
+          <IconButton onClick={() => setPassDialogOpen(false)}><CloseIcon sx={{ color: "var(--text-secondary)" }} /></IconButton>
         </DialogTitle>
         
-        <DialogContent sx={{ py: 3, display: "flex", flexDirection: "column", gap: 2.5, bgcolor: "#1E1E1E", pt: '24px !important', pb: '28px !important' }}>
+        <DialogContent sx={{ py: 3, display: "flex", flexDirection: "column", gap: 2.5, bgcolor: "var(--bg-surface)", pt: '24px !important', pb: '28px !important' }}>
           <TextField
             fullWidth
             type={showCurrentPassword ? "text" : "password"}
@@ -554,12 +556,12 @@ function ProfileContent({ accentColor }) {
                       onMouseDown={(e) => e.preventDefault()}
                       edge="end"
                       tabIndex={-1}
-                      sx={{ color: "#9CA3AF" }}
+                      sx={{ color: "var(--text-secondary)" }}
                     >
                       {showCurrentPassword ? (
-                        <VisibilityOff sx={{ color: "#9CA3AF" }} />
+                        <VisibilityOff sx={{ color: "var(--text-secondary)" }} />
                       ) : (
-                        <Visibility sx={{ color: "#9CA3AF" }} />
+                        <Visibility sx={{ color: "var(--text-secondary)" }} />
                       )}
                     </IconButton>
                   </InputAdornment>
@@ -575,12 +577,12 @@ function ProfileContent({ accentColor }) {
                     onMouseDown={(e) => e.preventDefault()}
                     edge="end"
                     tabIndex={-1}
-                    sx={{ color: "#9CA3AF" }}
+                    sx={{ color: "var(--text-secondary)" }}
                   >
                     {showCurrentPassword ? (
-                      <VisibilityOff sx={{ color: "#9CA3AF" }} />
+                      <VisibilityOff sx={{ color: "var(--text-secondary)" }} />
                     ) : (
-                      <Visibility sx={{ color: "#9CA3AF" }} />
+                      <Visibility sx={{ color: "var(--text-secondary)" }} />
                     )}
                   </IconButton>
                 </InputAdornment>
@@ -605,12 +607,12 @@ function ProfileContent({ accentColor }) {
                       onMouseDown={(e) => e.preventDefault()}
                       edge="end"
                       tabIndex={-1}
-                      sx={{ color: "#9CA3AF" }}
+                      sx={{ color: "var(--text-secondary)" }}
                     >
                       {showNewPassword ? (
-                        <VisibilityOff sx={{ color: "#9CA3AF" }} />
+                        <VisibilityOff sx={{ color: "var(--text-secondary)" }} />
                       ) : (
-                        <Visibility sx={{ color: "#9CA3AF" }} />
+                        <Visibility sx={{ color: "var(--text-secondary)" }} />
                       )}
                     </IconButton>
                   </InputAdornment>
@@ -626,12 +628,12 @@ function ProfileContent({ accentColor }) {
                     onMouseDown={(e) => e.preventDefault()}
                     edge="end"
                     tabIndex={-1}
-                    sx={{ color: "#9CA3AF" }}
+                    sx={{ color: "var(--text-secondary)" }}
                   >
                     {showNewPassword ? (
-                      <VisibilityOff sx={{ color: "#9CA3AF" }} />
+                      <VisibilityOff sx={{ color: "var(--text-secondary)" }} />
                     ) : (
-                      <Visibility sx={{ color: "#9CA3AF" }} />
+                      <Visibility sx={{ color: "var(--text-secondary)" }} />
                     )}
                   </IconButton>
                 </InputAdornment>
@@ -656,12 +658,12 @@ function ProfileContent({ accentColor }) {
                       onMouseDown={(e) => e.preventDefault()}
                       edge="end"
                       tabIndex={-1}
-                      sx={{ color: "#9CA3AF" }}
+                      sx={{ color: "var(--text-secondary)" }}
                     >
                       {showConfirmPassword ? (
-                        <VisibilityOff sx={{ color: "#9CA3AF" }} />
+                        <VisibilityOff sx={{ color: "var(--text-secondary)" }} />
                       ) : (
-                        <Visibility sx={{ color: "#9CA3AF" }} />
+                        <Visibility sx={{ color: "var(--text-secondary)" }} />
                       )}
                     </IconButton>
                   </InputAdornment>
@@ -677,12 +679,12 @@ function ProfileContent({ accentColor }) {
                     onMouseDown={(e) => e.preventDefault()}
                     edge="end"
                     tabIndex={-1}
-                    sx={{ color: "#9CA3AF" }}
+                    sx={{ color: "var(--text-secondary)" }}
                   >
                     {showConfirmPassword ? (
-                      <VisibilityOff sx={{ color: "#9CA3AF" }} />
+                      <VisibilityOff sx={{ color: "var(--text-secondary)" }} />
                     ) : (
-                      <Visibility sx={{ color: "#9CA3AF" }} />
+                      <Visibility sx={{ color: "var(--text-secondary)" }} />
                     )}
                   </IconButton>
                 </InputAdornment>
@@ -691,8 +693,8 @@ function ProfileContent({ accentColor }) {
           />
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, pb: 3, pt: 3, borderTop: "1px solid #333", bgcolor: "#1E1E1E", display: "flex", justifyContent: "flex-end", gap: 2 }}>
-          <Button onClick={() => setPassDialogOpen(false)} sx={{ color: "#9CA3AF", textTransform: "none" }}>
+        <DialogActions sx={{ px: 3, pb: 3, pt: 3, borderTop: "1px solid var(--border-color)", bgcolor: "var(--bg-surface)", display: "flex", justifyContent: "flex-end", gap: 2 }}>
+          <Button onClick={() => setPassDialogOpen(false)} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>
             Cancel
           </Button>
           <Button

@@ -57,15 +57,15 @@ const EMPTY_FORM = {
 
 const fieldStyle = {
   "& .MuiOutlinedInput-root": {
-    bgcolor: "#1E1E1E",
-    "& fieldset": { borderColor: "#444" },
+    bgcolor: "var(--bg-surface)",
+    "& fieldset": { borderColor: "var(--border-color)" },
     "&:hover fieldset": { borderColor: "#C62828" },
     "&.Mui-focused fieldset": { borderColor: "#C62828" },
   },
-  "& input": { color: "#FFFFFF" },
-  "& .MuiSelect-select": { color: "#FFFFFF" },
-  "& .MuiSvgIcon-root": { color: "#9CA3AF" },
-  "& label": { color: "#9CA3AF" },
+  "& input": { color: "var(--text-primary)" },
+  "& .MuiSelect-select": { color: "var(--text-primary)" },
+  "& .MuiSvgIcon-root": { color: "var(--text-secondary)" },
+  "& label": { color: "var(--text-secondary)" },
 };
 
 function UserManagementContent() {
@@ -265,7 +265,7 @@ function UserManagementContent() {
           sx={{
             flex: 1,
             minWidth: 220,
-            "& .MuiOutlinedInput-root": { bgcolor: "#2B2B2B", "& fieldset": { borderColor: "#444" } },
+            "& .MuiOutlinedInput-root": { bgcolor: "var(--bg-card)", "& fieldset": { borderColor: "var(--border-color)" } },
             input: { color: "white" },
           }}
           placeholder="Search users..."
@@ -280,9 +280,9 @@ function UserManagementContent() {
           onChange={handleRoleFilterChange}
           sx={{ width: 150, ...fieldStyle }}
         >
-          <MenuItem value="ALL" sx={{ color: "#FFF", bgcolor: "#1E1E1E" }}>All Roles</MenuItem>
+          <MenuItem value="ALL" sx={{ color: "#FFF", bgcolor: "var(--bg-surface)" }}>All Roles</MenuItem>
           {ROLES.map((r) => (
-            <MenuItem key={r} value={r} sx={{ color: "#FFF", bgcolor: "#1E1E1E" }}>{r}</MenuItem>
+            <MenuItem key={r} value={r} sx={{ color: "#FFF", bgcolor: "var(--bg-surface)" }}>{r}</MenuItem>
           ))}
         </TextField>
 
@@ -292,9 +292,9 @@ function UserManagementContent() {
           onChange={handleStatusFilterChange}
           sx={{ width: 150, ...fieldStyle }}
         >
-          <MenuItem value="ALL" sx={{ color: "#FFF", bgcolor: "#1E1E1E" }}>All Status</MenuItem>
+          <MenuItem value="ALL" sx={{ color: "#FFF", bgcolor: "var(--bg-surface)" }}>All Status</MenuItem>
           {STATUSES.map((s) => (
-            <MenuItem key={s} value={s} sx={{ color: "#FFF", bgcolor: "#1E1E1E" }}>{s}</MenuItem>
+            <MenuItem key={s} value={s} sx={{ color: "#FFF", bgcolor: "var(--bg-surface)" }}>{s}</MenuItem>
           ))}
         </TextField>
 
@@ -309,20 +309,20 @@ function UserManagementContent() {
       </Box>
 
       {/* Table */}
-      <Paper sx={{ bgcolor: "#2B2B2B", borderRadius: 2 }}>
+      <Paper sx={{ bgcolor: "var(--bg-card)", borderRadius: 2 }}>
         {loading ? (
           <Box display="flex" justifyContent="center" py={4}><CircularProgress size={28} /></Box>
         ) : users.length === 0 ? (
-          <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>No users found.</Typography>
+          <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>No users found.</Typography>
         ) : (
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ color: "#9CA3AF" }}>Name</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Email</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Role</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Department</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Status</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Name</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Email</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Role</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Department</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Status</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -335,30 +335,30 @@ function UserManagementContent() {
                     key={id}
                     hover
                     onClick={() => setViewUser(user)}
-                    sx={{ cursor: "pointer", "&:hover": { bgcolor: "#333333" } }}
+                    sx={{ cursor: "pointer", "&:hover": { bgcolor: "var(--bg-hover)" } }}
                   >
                     <TableCell>
                       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
                         <Avatar sx={{ bgcolor: roleColor(user.role), width: 32, height: 32, fontSize: 13, fontWeight: 700 }}>
                           {initials(user)}
                         </Avatar>
-                        <Box sx={{ color: "#FFFFFF", fontWeight: 600 }}>{name}</Box>
+                        <Box sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{name}</Box>
                       </Box>
                     </TableCell>
-                    <TableCell sx={{ color: "#9CA3AF" }}>{user.email}</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>{user.email}</TableCell>
                     <TableCell>
                       <Chip
                         label={user.role}
                         size="small"
-                        sx={{ bgcolor: roleColor(user.role), color: "#FFFFFF", fontWeight: 600 }}
+                        sx={{ bgcolor: roleColor(user.role), color: "var(--text-primary)", fontWeight: 600 }}
                       />
                     </TableCell>
-                    <TableCell sx={{ color: "#9CA3AF" }}>{user.department || "—"}</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>{user.department || "—"}</TableCell>
                     <TableCell>
                       <Chip
                         label={status}
                         size="small"
-                        sx={{ bgcolor: statusColor(status), color: "#FFFFFF", fontWeight: 600 }}
+                        sx={{ bgcolor: statusColor(status), color: "var(--text-primary)", fontWeight: 600 }}
                       />
                     </TableCell>
                   </TableRow>
@@ -375,22 +375,22 @@ function UserManagementContent() {
         onClose={() => setViewUser(null)}
         maxWidth="xs"
         fullWidth
-        PaperProps={{ sx: { bgcolor: "#1F1F1F", color: "#FFFFFF", borderRadius: 2 } }}
+        PaperProps={{ sx: { bgcolor: "var(--bg-dialog)", color: "var(--text-primary)", borderRadius: 2 } }}
       >
         {viewUser && (
           <>
-            <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #333", py: 2, bgcolor: "#1E1E1E" }}>
-              <Typography variant="h6" fontWeight={700} sx={{ color: "#FFFFFF" }}>
+            <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border-color)", py: 2, bgcolor: "var(--bg-surface)" }}>
+              <Typography variant="h6" fontWeight={700} sx={{ color: "var(--text-primary)" }}>
                 User Details
               </Typography>
-              <IconButton onClick={() => setViewUser(null)}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
+              <IconButton onClick={() => setViewUser(null)}><CloseIcon sx={{ color: "var(--text-secondary)" }} /></IconButton>
             </DialogTitle>
-            <DialogContent sx={{ py: 3, bgcolor: "#1E1E1E" }}>
+            <DialogContent sx={{ py: 3, bgcolor: "var(--bg-surface)" }}>
               <Box display="flex" flexDirection="column" alignItems="center" mb={3}>
                 <Avatar sx={{ bgcolor: roleColor(viewUser.role), width: 64, height: 64, fontSize: 24, fontWeight: 700, mb: 1.5 }}>
                   {initials(viewUser)}
                 </Avatar>
-                <Typography variant="h6" fontWeight={700} sx={{ color: "#FFFFFF" }}>
+                <Typography variant="h6" fontWeight={700} sx={{ color: "var(--text-primary)" }}>
                   {`${viewUser.firstName ?? ""} ${viewUser.lastName ?? ""}`.trim() || viewUser.username}
                 </Typography>
                 <Box display="flex" gap={1} mt={0.8}>
@@ -399,7 +399,7 @@ function UserManagementContent() {
                 </Box>
               </Box>
 
-              <Divider sx={{ bgcolor: "#333", mb: 2.5 }} />
+              <Divider sx={{ bgcolor: "var(--bg-hover)", mb: 2.5 }} />
 
               {[
                 { label: "Email", value: viewUser.email },
@@ -409,12 +409,12 @@ function UserManagementContent() {
               ].map(({ label, value }) => (
                 <Box key={label} mb={1.8}>
                   <Typography sx={{ color: "#888888", fontSize: 12 }}>{label}</Typography>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 600, fontSize: 15 }}>{value}</Typography>
+                  <Typography sx={{ color: "var(--text-primary)", fontWeight: 600, fontSize: 15 }}>{value}</Typography>
                 </Box>
               ))}
             </DialogContent>
 
-            <DialogActions sx={{ px: 3, pb: 2.5, borderTop: "1px solid #333", pt: 2, bgcolor: "#1E1E1E", justifyContent: "space-between" }}>
+            <DialogActions sx={{ px: 3, pb: 2.5, borderTop: "1px solid var(--border-color)", pt: 2, bgcolor: "var(--bg-surface)", justifyContent: "space-between" }}>
               <Box display="flex" gap={1}>
                 <Button
                   size="small"
@@ -457,13 +457,13 @@ function UserManagementContent() {
         onClose={closeDialog}
         maxWidth="sm"
         fullWidth
-        PaperProps={{ sx: { bgcolor: "#2B2B2B", color: "#FFFFFF" } }}
+        PaperProps={{ sx: { bgcolor: "var(--bg-card)", color: "var(--text-primary)" } }}
       >
-        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: "#1E1E1E", color: "#B71C1C" }}>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: "var(--bg-surface)", color: "#B71C1C" }}>
           {dialog.mode === "create" ? "Create New User" : "Edit User"}
-          <IconButton onClick={closeDialog}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
+          <IconButton onClick={closeDialog}><CloseIcon sx={{ color: "var(--text-secondary)" }} /></IconButton>
         </DialogTitle>
-        <DialogContent sx={{ pt: 1, bgcolor: "#1E1E1E" }}>
+        <DialogContent sx={{ pt: 1, bgcolor: "var(--bg-surface)" }}>
           {formError && (
             <Alert severity="error" sx={{ mb: 2, mt: 1, bgcolor: "#2D1616", color: "#FCA5A5" }}>
               {formError}
@@ -486,10 +486,10 @@ function UserManagementContent() {
           />
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, mt: 2 }}>
             <TextField select label="Role" value={form.role} onChange={set("role")} sx={fieldStyle} InputLabelProps={{ shrink: true }}>
-              {ROLES.map((r) => <MenuItem key={r} value={r} sx={{ color: "#FFF", bgcolor: "#1E1E1E" }}>{r}</MenuItem>)}
+              {ROLES.map((r) => <MenuItem key={r} value={r} sx={{ color: "#FFF", bgcolor: "var(--bg-surface)" }}>{r}</MenuItem>)}
             </TextField>
             <TextField select label="Status" value={form.status} onChange={set("status")} sx={fieldStyle} InputLabelProps={{ shrink: true }}>
-              {STATUSES.map((s) => <MenuItem key={s} value={s} sx={{ color: "#FFF", bgcolor: "#1E1E1E" }}>{s}</MenuItem>)}
+              {STATUSES.map((s) => <MenuItem key={s} value={s} sx={{ color: "#FFF", bgcolor: "var(--bg-surface)" }}>{s}</MenuItem>)}
             </TextField>
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2, mt: 2 }}>
@@ -497,8 +497,8 @@ function UserManagementContent() {
             <TextField label="Phone" value={form.phone} onChange={set("phone")} sx={fieldStyle} InputLabelProps={{ shrink: true }} />
           </Box>
         </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2, bgcolor: "#1E1E1E" }}>
-          <Button onClick={closeDialog} disabled={saving} sx={{ color: "#9CA3AF", textTransform: "none" }}>Cancel</Button>
+        <DialogActions sx={{ px: 3, pb: 2, bgcolor: "var(--bg-surface)" }}>
+          <Button onClick={closeDialog} disabled={saving} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>Cancel</Button>
           <Button
             variant="contained"
             onClick={handleSubmit}

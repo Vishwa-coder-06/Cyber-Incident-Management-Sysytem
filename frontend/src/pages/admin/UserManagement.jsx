@@ -8,7 +8,7 @@ function UserManagement() {
       <Typography
         variant="h4"
         sx={{
-          color: "#FFFFFF",
+          color: "var(--text-primary)",
           fontWeight: 700,
         }}
       >
@@ -17,7 +17,7 @@ function UserManagement() {
 
       <Typography
         sx={{
-          color: "#9CA3AF",
+          color: "var(--text-secondary)",
           mb: 4,
         }}
       >

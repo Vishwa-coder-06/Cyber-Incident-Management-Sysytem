@@ -59,17 +59,17 @@ import {
 
 const inputStyle = {
   "& .MuiOutlinedInput-root": {
-    bgcolor: "#2B2B2B",
+    bgcolor: "var(--bg-card)",
     borderRadius: 2,
-    "& fieldset": { borderColor: "#444" },
+    "& fieldset": { borderColor: "var(--border-color)" },
     "&:hover fieldset": { borderColor: "#C62828" },
     "&.Mui-focused fieldset": { borderColor: "#C62828" },
   },
-  "& input": { color: "#FFFFFF" },
-  "& textarea": { color: "#FFFFFF" },
-  "& .MuiSelect-select": { color: "#FFFFFF" },
-  "& label": { color: "#9CA3AF" },
-  "& .MuiSvgIcon-root": { color: "#9CA3AF" },
+  "& input": { color: "var(--text-primary)" },
+  "& textarea": { color: "var(--text-primary)" },
+  "& .MuiSelect-select": { color: "var(--text-primary)" },
+  "& label": { color: "var(--text-secondary)" },
+  "& .MuiSvgIcon-root": { color: "var(--text-secondary)" },
 };
 
 const EMPTY = { title: "", category: "", content: "", tags: "", status: "DRAFT" };
@@ -277,11 +277,11 @@ function KnowledgeBaseMgmtContent() {
           sx={{
             "& .MuiTabs-indicator": { bgcolor: "#C62828", height: 3 },
             "& .MuiTab-root": {
-              color: "#9CA3AF",
+              color: "var(--text-secondary)",
               fontWeight: 600,
               fontSize: 15,
               textTransform: "none",
-              "&.Mui-selected": { color: "#FFFFFF" },
+              "&.Mui-selected": { color: "var(--text-primary)" },
             },
           }}
         >
@@ -309,7 +309,7 @@ function KnowledgeBaseMgmtContent() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{ color: "#9CA3AF" }} />
+                    <SearchIcon sx={{ color: "var(--text-secondary)" }} />
                   </InputAdornment>
                 ),
               }}
@@ -320,8 +320,8 @@ function KnowledgeBaseMgmtContent() {
               onClick={openCreate}
               sx={{
                 width: 160,
-                color: "#FFFFFF",
-                borderColor: "#555",
+                color: "var(--text-primary)",
+                borderColor: "var(--border-color)",
                 textTransform: "none",
                 "&:hover": { borderColor: "#C62828" },
               }}
@@ -338,8 +338,8 @@ function KnowledgeBaseMgmtContent() {
               { label: "Drafts", value: kbStats.drafts, color: "#F59E0B" },
             ].map(({ label, value, color }) => (
               <Grid size={{ xs: 12, md: 4 }} key={label}>
-                <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-                  <Typography sx={{ color: "#9CA3AF" }}>{label}</Typography>
+                <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+                  <Typography sx={{ color: "var(--text-secondary)" }}>{label}</Typography>
                   <Typography variant="h3" sx={{ color, fontWeight: 700, mt: 1 }}>
                     {value}
                   </Typography>
@@ -349,22 +349,22 @@ function KnowledgeBaseMgmtContent() {
           </Grid>
 
           {/* Articles Table */}
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, overflow: "hidden" }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, overflow: "hidden" }}>
             {loadingArticles ? (
               <Box display="flex" justifyContent="center" py={4}>
                 <CircularProgress size={28} />
               </Box>
             ) : articles.length === 0 ? (
-              <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>No articles found.</Typography>
+              <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>No articles found.</Typography>
             ) : (
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Article Title</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Status</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Views</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Author</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Actions</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Article Title</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Status</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Views</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Author</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Actions</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -375,25 +375,25 @@ function KnowledgeBaseMgmtContent() {
                         key={article.id ?? article.title}
                         hover
                         onClick={() => openView(article)}
-                        sx={{ cursor: "pointer", "&:hover": { bgcolor: "#353535" } }}
+                        sx={{ cursor: "pointer", "&:hover": { bgcolor: "var(--bg-hover)" } }}
                       >
-                        <TableCell sx={{ color: "#FFFFFF", fontWeight: 600 }}>{article.title}</TableCell>
+                        <TableCell sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{article.title}</TableCell>
                         <TableCell>
                           <Chip
                             label={article.status ?? "Draft"}
                             size="small"
                             sx={{
                               bgcolor: isPublished ? "#16A34A" : "#D97706",
-                              color: "#FFFFFF",
+                              color: "var(--text-primary)",
                               fontWeight: 600,
                             }}
                           />
                         </TableCell>
-                        <TableCell sx={{ color: "#9CA3AF" }}>{article.viewCount ?? 0}</TableCell>
-                        <TableCell sx={{ color: "#9CA3AF" }}>{article.createdBy ?? article.author ?? "System"}</TableCell>
+                        <TableCell sx={{ color: "var(--text-secondary)" }}>{article.viewCount ?? 0}</TableCell>
+                        <TableCell sx={{ color: "var(--text-secondary)" }}>{article.createdBy ?? article.author ?? "System"}</TableCell>
                         <TableCell onClick={(e) => e.stopPropagation()}>
                           <IconButton size="small" onClick={() => openEdit(article)}>
-                            <EditOutlinedIcon sx={{ color: "#9CA3AF", fontSize: 18 }} />
+                            <EditOutlinedIcon sx={{ color: "var(--text-secondary)", fontSize: 18 }} />
                           </IconButton>
                           <IconButton size="small" onClick={() => requestDelete(article.id)}>
                             <DeleteOutlineIcon sx={{ color: "#EF4444", fontSize: 18 }} />
@@ -417,8 +417,8 @@ function KnowledgeBaseMgmtContent() {
           {/* AI Metrics Summary (From Real Backend Endpoints) */}
           <Grid container spacing={3} sx={{ mb: 3 }}>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>Total Staged Candidates</Typography>
+              <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>Total Staged Candidates</Typography>
                 <Typography variant="h3" sx={{ color: "#60A5FA", fontWeight: 700, mt: 1 }}>
                   {trainingExamples.length}
                 </Typography>
@@ -427,8 +427,8 @@ function KnowledgeBaseMgmtContent() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>Approved Examples</Typography>
+              <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>Approved Examples</Typography>
                 <Typography variant="h3" sx={{ color: "#4ADE80", fontWeight: 700, mt: 1 }}>
                   {approvedExamples.length}
                 </Typography>
@@ -437,8 +437,8 @@ function KnowledgeBaseMgmtContent() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>Pending Admin Review</Typography>
+              <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>Pending Admin Review</Typography>
                 <Typography variant="h3" sx={{ color: "#F59E0B", fontWeight: 700, mt: 1 }}>
                   {trainingExamples.length - approvedExamples.length}
                 </Typography>
@@ -447,8 +447,8 @@ function KnowledgeBaseMgmtContent() {
             </Grid>
 
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>Active AI Model</Typography>
+              <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>Active AI Model</Typography>
                 <Typography variant="h5" sx={{ color: "#A855F7", fontWeight: 700, mt: 1.5 }}>
                   {modelStatus?.activeModel || "incident_classifier.pkl"}
                 </Typography>
@@ -461,7 +461,7 @@ function KnowledgeBaseMgmtContent() {
           <Paper
             elevation={0}
             sx={{
-              bgcolor: "#2B2B2B",
+              bgcolor: "var(--bg-card)",
               p: 3,
               borderRadius: 2,
               mb: 3,
@@ -472,11 +472,11 @@ function KnowledgeBaseMgmtContent() {
               <Box>
                 <Box display="flex" alignItems="center" gap={1}>
                   <AutoAwesomeIcon sx={{ color: "#60A5FA" }} />
-                  <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+                  <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700 }}>
                     AI Model Retraining Engine
                   </Typography>
                 </Box>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 14, mt: 0.5 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 14, mt: 0.5 }}>
                   Admin-governed operation: Trains the multinomial model using all approved ground-truth incident data and dynamically reloads it into memory.
                 </Typography>
               </Box>
@@ -487,7 +487,7 @@ function KnowledgeBaseMgmtContent() {
                   startIcon={<RefreshIcon />}
                   onClick={loadTrainingData}
                   disabled={loadingTraining || retraining}
-                  sx={{ color: "#9CA3AF", borderColor: "#555", textTransform: "none" }}
+                  sx={{ color: "var(--text-secondary)", borderColor: "var(--border-color)", textTransform: "none" }}
                 >
                   Refresh Data
                 </Button>
@@ -499,7 +499,7 @@ function KnowledgeBaseMgmtContent() {
                   startIcon={retraining ? <CircularProgress size={18} color="inherit" /> : <SmartToyIcon />}
                   sx={{
                     bgcolor: "#C62828",
-                    color: "#FFFFFF",
+                    color: "var(--text-primary)",
                     fontWeight: 700,
                     px: 3,
                     py: 1.2,
@@ -526,19 +526,19 @@ function KnowledgeBaseMgmtContent() {
                 <Grid container spacing={2} sx={{ mt: 0.5 }}>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <Typography sx={{ color: "#A7F3D0", fontSize: 12 }}>TOTAL DATASET SAMPLES</Typography>
-                    <Typography sx={{ color: "#FFFFFF", fontWeight: 700, fontSize: 14 }}>
+                    <Typography sx={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 14 }}>
                       {retrainResult.details?.total_samples ?? "—"}
                     </Typography>
                   </Grid>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <Typography sx={{ color: "#A7F3D0", fontSize: 12 }}>NEW ACTIVE MODEL FILE</Typography>
-                    <Typography sx={{ color: "#FFFFFF", fontWeight: 700, fontSize: 14 }}>
+                    <Typography sx={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 14 }}>
                       {retrainResult.details?.model_file ?? "incident_classifier.pkl"}
                     </Typography>
                   </Grid>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <Typography sx={{ color: "#A7F3D0", fontSize: 12 }}>BACKUP ARCHIVE CREATED</Typography>
-                    <Typography sx={{ color: "#FFFFFF", fontWeight: 700, fontSize: 14 }}>
+                    <Typography sx={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 14 }}>
                       {retrainResult.details?.backup_file ?? "—"}
                     </Typography>
                   </Grid>
@@ -548,9 +548,9 @@ function KnowledgeBaseMgmtContent() {
           </Paper>
 
           {/* Staged AI Training Examples Table */}
-          <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, overflow: "hidden" }}>
-            <Box p={2.5} borderBottom="1px solid #333" display="flex" justifyContent="space-between" alignItems="center">
-              <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+          <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, overflow: "hidden" }}>
+            <Box p={2.5} borderBottom="1px solid var(--border-color)" display="flex" justifyContent="space-between" alignItems="center">
+              <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700 }}>
                 Curated AI Training Examples ({trainingExamples.length})
               </Typography>
             </Box>
@@ -560,30 +560,30 @@ function KnowledgeBaseMgmtContent() {
                 <CircularProgress size={28} />
               </Box>
             ) : trainingExamples.length === 0 ? (
-              <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+              <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>
                 No training candidates staged yet. Resolve incidents in Analyst workspace to stage training examples.
               </Typography>
             ) : (
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Candidate ID</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Incident</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Incident Title</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Confirmed Ground Truth</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Severity</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Status</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF", fontWeight: 600 }}>Admin Action</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Candidate ID</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Incident</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Incident Title</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Confirmed Ground Truth</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Severity</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Status</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)", fontWeight: 600 }}>Admin Action</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {trainingExamples.map((ex) => {
                     const isApproved = Boolean(ex.approved);
                     return (
-                      <TableRow key={ex.id} hover sx={{ "&:hover": { bgcolor: "#353535" } }}>
-                        <TableCell sx={{ color: "#9CA3AF" }}>#{ex.id}</TableCell>
+                      <TableRow key={ex.id} hover sx={{ "&:hover": { bgcolor: "var(--bg-hover)" } }}>
+                        <TableCell sx={{ color: "var(--text-secondary)" }}>#{ex.id}</TableCell>
                         <TableCell sx={{ color: "#60A5FA", fontWeight: 600 }}>#INC-{ex.incidentId}</TableCell>
-                        <TableCell sx={{ color: "#FFFFFF", fontWeight: 500, maxWidth: 280 }}>
+                        <TableCell sx={{ color: "var(--text-primary)", fontWeight: 500, maxWidth: 280 }}>
                           <Typography noWrap fontSize={14}>{ex.title}</Typography>
                         </TableCell>
                         <TableCell>
@@ -599,7 +599,7 @@ function KnowledgeBaseMgmtContent() {
                             size="small"
                             sx={{
                               bgcolor: ex.severityLabel === "CRITICAL" ? "#7F1D1D" : "#7C2D12",
-                              color: "#FFFFFF",
+                              color: "var(--text-primary)",
                               fontWeight: 700,
                             }}
                           />
@@ -631,7 +631,7 @@ function KnowledgeBaseMgmtContent() {
                               startIcon={approvingId === ex.id ? <CircularProgress size={14} color="inherit" /> : null}
                               sx={{
                                 bgcolor: "#16A34A",
-                                color: "#FFFFFF",
+                                color: "var(--text-primary)",
                                 textTransform: "none",
                                 fontWeight: 600,
                                 fontSize: 13,
@@ -660,24 +660,24 @@ function KnowledgeBaseMgmtContent() {
       <Dialog
         open={retrainConfirmOpen}
         onClose={() => setRetrainConfirmOpen(false)}
-        PaperProps={{ sx: { bgcolor: "#1F1F1F", color: "#FFFFFF", borderRadius: 2 } }}
+        PaperProps={{ sx: { bgcolor: "var(--bg-dialog)", color: "var(--text-primary)", borderRadius: 2 } }}
       >
-        <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1.5, borderBottom: "1px solid #333" }}>
+        <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1.5, borderBottom: "1px solid var(--border-color)" }}>
           <SmartToyIcon sx={{ color: "#C62828" }} />
           <Typography variant="h6" fontWeight={700}>
             Confirm AI Model Retraining
           </Typography>
         </DialogTitle>
         <DialogContent sx={{ py: 3 }}>
-          <Typography sx={{ color: "#D1D5DB", mb: 2 }}>
+          <Typography sx={{ color: "var(--text-secondary)", mb: 2 }}>
             Retraining will update the active AI classification model using all {approvedExamples.length} approved training data examples.
           </Typography>
-          <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+          <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>
             A versioned backup of the current model file will automatically be created before updating. Do you wish to continue?
           </Typography>
         </DialogContent>
-        <DialogActions sx={{ borderTop: "1px solid #333", px: 3, py: 2 }}>
-          <Button onClick={() => setRetrainConfirmOpen(false)} sx={{ color: "#9CA3AF", textTransform: "none" }}>
+        <DialogActions sx={{ borderTop: "1px solid var(--border-color)", px: 3, py: 2 }}>
+          <Button onClick={() => setRetrainConfirmOpen(false)} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>
             Cancel
           </Button>
           <Button
@@ -692,12 +692,12 @@ function KnowledgeBaseMgmtContent() {
 
       {/* ─── Create/Edit Article Dialog ────────────────────────────────────── */}
       <Dialog open={dialog.open} onClose={closeDialog} maxWidth="md" fullWidth
-        PaperProps={{ sx: { bgcolor: "#2B2B2B", color: "#FFFFFF", p: 1 } }}>
+        PaperProps={{ sx: { bgcolor: "var(--bg-card)", color: "var(--text-primary)", p: 1 } }}>
         <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
             {dialog.mode === "create" ? "Create Knowledge Base Article" : "Edit Knowledge Base Article"}
           </Typography>
-          <IconButton onClick={closeDialog}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
+          <IconButton onClick={closeDialog}><CloseIcon sx={{ color: "var(--text-secondary)" }} /></IconButton>
         </DialogTitle>
         <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2.5, pt: "16px !important" }}>
           <TextField label="Title" fullWidth value={form.title} onChange={setFormField("title")} sx={inputStyle} />
@@ -710,7 +710,7 @@ function KnowledgeBaseMgmtContent() {
           </TextField>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={closeDialog} sx={{ color: "#9CA3AF", textTransform: "none" }}>Cancel</Button>
+          <Button onClick={closeDialog} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>Cancel</Button>
           <Button variant="contained" disabled={saving || !form.title} onClick={handleSubmit}
             sx={{ bgcolor: "#C62828", "&:hover": { bgcolor: "#B71C1C" }, textTransform: "none" }}>
             {saving ? "Saving..." : dialog.mode === "create" ? "Create Article" : "Save Changes"}
@@ -720,43 +720,43 @@ function KnowledgeBaseMgmtContent() {
 
       {/* ─── View Article Details Dialog ───────────────────────────────────── */}
       <Dialog open={viewDialog.open} onClose={closeView} maxWidth="sm" fullWidth
-        PaperProps={{ sx: { bgcolor: "#2B2B2B", color: "#FFFFFF", p: 1 } }}>
-        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: "#1E1E1E" }}>
+        PaperProps={{ sx: { bgcolor: "var(--bg-card)", color: "var(--text-primary)", p: 1 } }}>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", bgcolor: "var(--bg-surface)" }}>
           <Typography variant="h6" sx={{ fontWeight: 700, color: "#C62828" }}>
             {viewDialog.article?.title ?? "Article Details"}
           </Typography>
-          <IconButton onClick={closeView}><CloseIcon sx={{ color: "#9CA3AF" }} /></IconButton>
+          <IconButton onClick={closeView}><CloseIcon sx={{ color: "var(--text-secondary)" }} /></IconButton>
         </DialogTitle>
-        <DialogContent dividers sx={{ borderColor: "#444", display: "flex", flexDirection: "column", gap: 2, bgcolor: "#1E1E1E" }}>
+        <DialogContent dividers sx={{ borderColor: "var(--border-color)", display: "flex", flexDirection: "column", gap: 2, bgcolor: "var(--bg-surface)" }}>
           {viewDialog.article?.category && (
             <Box>
-              <Typography sx={{ color: "#9CA3AF", fontSize: 12, fontWeight: 700, mb: 0.5 }}>CATEGORY</Typography>
+              <Typography sx={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 700, mb: 0.5 }}>CATEGORY</Typography>
               <Chip label={viewDialog.article.category} size="small" sx={{ bgcolor: "#1565C0", color: "#FFF" }} />
             </Box>
           )}
           <Box>
-            <Typography sx={{ color: "#9CA3AF", fontSize: 12, fontWeight: 700, mb: 0.5 }}>CONTENT</Typography>
+            <Typography sx={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 700, mb: 0.5 }}>CONTENT</Typography>
             <Typography sx={{ color: "#DDD", whiteSpace: "pre-wrap", fontSize: 14, lineHeight: 1.6 }}>
               {viewDialog.article?.content ?? "No content"}
             </Typography>
           </Box>
         </DialogContent>
-        <DialogActions sx={{ bgcolor: "#1E1E1E", px: 3, py: 1.5 }}>
-          <Button onClick={closeView} sx={{ color: "#9CA3AF", textTransform: "none" }}>Close</Button>
+        <DialogActions sx={{ bgcolor: "var(--bg-surface)", px: 3, py: 1.5 }}>
+          <Button onClick={closeView} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>Close</Button>
         </DialogActions>
       </Dialog>
 
       {/* ─── Delete Confirmation Dialog ────────────────────────────────────── */}
       <Dialog open={deleteConfirm.open} onClose={closeDeleteConfirm}
-        PaperProps={{ sx: { bgcolor: "#2B2B2B", color: "#FFFFFF" } }}>
+        PaperProps={{ sx: { bgcolor: "var(--bg-card)", color: "var(--text-primary)" } }}>
         <DialogTitle sx={{ fontWeight: 700 }}>Delete Article?</DialogTitle>
         <DialogContent>
-          <Typography sx={{ color: "#9CA3AF" }}>
+          <Typography sx={{ color: "var(--text-secondary)" }}>
             Are you sure you want to delete this article? This action cannot be undone.
           </Typography>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={closeDeleteConfirm} sx={{ color: "#9CA3AF", textTransform: "none" }}>Cancel</Button>
+          <Button onClick={closeDeleteConfirm} sx={{ color: "var(--text-secondary)", textTransform: "none" }}>Cancel</Button>
           <Button variant="contained" onClick={confirmDelete}
             sx={{ bgcolor: "#EF4444", color: "#FFF", "&:hover": { bgcolor: "#DC2626" }, textTransform: "none" }}>
             Delete

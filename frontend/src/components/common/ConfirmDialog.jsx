@@ -24,13 +24,13 @@ function ConfirmDialog({
       onClose={loading ? undefined : onCancel}
       maxWidth="xs"
       fullWidth
-      PaperProps={{ sx: { bgcolor: "#1E1E1E", color: "#FFFFFF", border: "1px solid #333" } }}
+      PaperProps={{ sx: { bgcolor: "var(--bg-surface)", color: "var(--text-primary)", border: "1px solid var(--border-color)" } }}
     >
-      <DialogTitle sx={{ fontWeight: 700, color: "#FFFFFF", pb: 1 }}>
+      <DialogTitle sx={{ fontWeight: 700, color: "var(--text-primary)", pb: 1 }}>
         {title}
       </DialogTitle>
       <DialogContent>
-        <Typography sx={{ color: "#D1D5DB", fontSize: 14, lineHeight: 1.6 }}>
+        <Typography sx={{ color: "var(--text-secondary)", fontSize: 14, lineHeight: 1.6 }}>
           {message}
         </Typography>
       </DialogContent>
@@ -38,7 +38,7 @@ function ConfirmDialog({
         <Button
           onClick={onCancel}
           disabled={loading}
-          sx={{ color: "#9CA3AF", textTransform: "none" }}
+          sx={{ color: "var(--text-secondary)", textTransform: "none" }}
         >
           Cancel
         </Button>

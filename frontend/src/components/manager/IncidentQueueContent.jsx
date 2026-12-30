@@ -17,14 +17,14 @@ const SEV_COLORS = {
 
 const fieldStyle = {
   "& .MuiOutlinedInput-root": {
-    bgcolor: "#2B2B2B",
-    "& fieldset": { borderColor: "#444444" },
+    bgcolor: "var(--bg-card)",
+    "& fieldset": { borderColor: "var(--border-color)" },
     "&:hover fieldset": { borderColor: "#6C3CE9" },
     "&.Mui-focused fieldset": { borderColor: "#6C3CE9" },
   },
-  input: { color: "#FFFFFF" },
-  "& .MuiSelect-select": { color: "#FFFFFF" },
-  "& .MuiSvgIcon-root": { color: "#FFFFFF" },
+  input: { color: "var(--text-primary)" },
+  "& .MuiSelect-select": { color: "var(--text-primary)" },
+  "& .MuiSvgIcon-root": { color: "var(--text-primary)" },
 };
 
 function IncidentQueueContent() {
@@ -79,7 +79,7 @@ function IncidentQueueContent() {
     <>
       {/* Top Bar: View Mode Switcher */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-        <Typography variant="h5" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+        <Typography variant="h5" sx={{ color: "var(--text-primary)", fontWeight: 700 }}>
           {viewMode === "unassigned" ? "Unassigned Incident Queue" : "Assigned Incidents"}
         </Typography>
 
@@ -88,10 +88,10 @@ function IncidentQueueContent() {
           exclusive
           onChange={(e, val) => { if (val) setViewMode(val); }}
           sx={{
-            bgcolor: "#2B2B2B",
-            border: "1px solid #444",
+            bgcolor: "var(--bg-card)",
+            border: "1px solid var(--border-color)",
             "& .MuiToggleButton-root": {
-              color: "#9CA3AF",
+              color: "var(--text-secondary)",
               textTransform: "none",
               fontWeight: 600,
               px: 2.5, py: 0.8,
@@ -133,25 +133,25 @@ function IncidentQueueContent() {
       </Box>
 
       {/* Table */}
-      <Paper sx={{ bgcolor: "#2B2B2B", borderRadius: 2 }}>
+      <Paper sx={{ bgcolor: "var(--bg-card)", borderRadius: 2 }}>
         {loading ? (
           <Box display="flex" justifyContent="center" py={4}><CircularProgress size={28} /></Box>
         ) : filteredIncidents.length === 0 ? (
-          <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+          <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>
             {viewMode === "unassigned" ? "No unassigned incidents in queue." : "No assigned incidents found."}
           </Typography>
         ) : (
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell sx={{ color: "#9CA3AF" }}>ID</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Title</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Reporter</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Severity</TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>ID</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Title</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Reporter</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Severity</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>
                   {viewMode === "unassigned" ? "Status" : "Assigned To"}
                 </TableCell>
-                <TableCell sx={{ color: "#9CA3AF" }}>Actions</TableCell>
+                <TableCell sx={{ color: "var(--text-secondary)" }}>Actions</TableCell>
               </TableRow>
             </TableHead>
 
@@ -163,17 +163,17 @@ function IncidentQueueContent() {
                 const isAssigned = Boolean(incident.assignedTo || incident.assignedAnalyst || incident.assignedToName);
 
                 return (
-                  <TableRow key={id} hover sx={{ "&:hover": { bgcolor: "#333333" } }}>
-                    <TableCell sx={{ color: "#9CA3AF" }}>#INC-{id}</TableCell>
-                    <TableCell sx={{ color: "#FFFFFF", fontWeight: 600 }}>{incident.title}</TableCell>
-                    <TableCell sx={{ color: "#9CA3AF" }}>
+                  <TableRow key={id} hover sx={{ "&:hover": { bgcolor: "var(--bg-hover)" } }}>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>#INC-{id}</TableCell>
+                    <TableCell sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{incident.title}</TableCell>
+                    <TableCell sx={{ color: "var(--text-secondary)" }}>
                       {incident.reportedByName ?? incident.reportedBy ?? "—"}
                     </TableCell>
                     <TableCell>
                       <Chip
                         label={incident.severity}
                         size="small"
-                        sx={{ bgcolor: SEV_COLORS[sev] ?? "#555", color: "#FFFFFF" }}
+                        sx={{ bgcolor: SEV_COLORS[sev] ?? "#555", color: "var(--text-primary)" }}
                       />
                     </TableCell>
                     <TableCell sx={{ color: viewMode === "assigned" ? "#FFFFFF" : "#F59E0B", fontWeight: viewMode === "assigned" ? 600 : 400 }}>

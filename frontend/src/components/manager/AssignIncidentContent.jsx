@@ -76,7 +76,7 @@ function AssignIncidentContent() {
 
   if (!incidentId || !pageData) {
     return (
-      <Typography sx={{ color: "#9CA3AF", py: 4, textAlign: "center" }}>
+      <Typography sx={{ color: "var(--text-secondary)", py: 4, textAlign: "center" }}>
         No incident selected. Please select an incident from the Incident Queue.
       </Typography>
     );
@@ -106,8 +106,8 @@ function AssignIncidentContent() {
       <Grid container spacing={3}>
         {/* LEFT — Incident Summary */}
         <Grid size={{ xs: 12, md: 5 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2, mb: 3 }}>
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 4 }}>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2, mb: 3 }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 4 }}>
               Incident Summary
             </Typography>
 
@@ -119,7 +119,7 @@ function AssignIncidentContent() {
               { label: "System", value: incident.affectedSystem ?? incident.system ?? "—" },
             ].map(({ label, value, color }) => (
               <Box key={label} mb={2}>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 12 }}>{label}</Typography>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 12 }}>{label}</Typography>
                 <Typography sx={{ color: color ?? "#FFFFFF" }} fontWeight={700}>{value}</Typography>
               </Box>
             ))}
@@ -127,7 +127,7 @@ function AssignIncidentContent() {
             {incident.description && (
               <>
                 <Divider sx={{ my: 2, bgcolor: "#444" }} />
-                <Typography sx={{ color: "#9CA3AF", lineHeight: 1.8 }}>
+                <Typography sx={{ color: "var(--text-secondary)", lineHeight: 1.8 }}>
                   {incident.description}
                 </Typography>
               </>
@@ -136,16 +136,16 @@ function AssignIncidentContent() {
 
           {/* AI / System Recommendation */}
           {!isAlreadyAssigned && recommended && (
-            <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-              <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+            <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+              <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
                 Recommended Analyst
               </Typography>
-              <Paper sx={{ bgcolor: "#1E1E1E", p: 2 }}>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 12 }}>Suggested Analyst</Typography>
+              <Paper sx={{ bgcolor: "var(--bg-surface)", p: 2 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 12 }}>Suggested Analyst</Typography>
                 <Typography sx={{ color: "#3B82F6", fontWeight: 700, mt: 1 }}>
                   {analystName(recommended)}
                 </Typography>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 13, mt: 0.5 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 13, mt: 0.5 }}>
                   {recommended.activeIncidents ?? 0} active incidents · Availability: {avail(recommended)}
                 </Typography>
               </Paper>
@@ -155,15 +155,15 @@ function AssignIncidentContent() {
 
         {/* RIGHT */}
         <Grid size={{ xs: 12, md: 7 }}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
             {isAlreadyAssigned && (
               <Box mb={3}>
-                <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 2 }}>
+                <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 2 }}>
                   Current Assignment
                 </Typography>
                 <Paper sx={{ bgcolor: "#1A2E1A", border: "1px solid #2E7D32", p: 2.5, borderRadius: 2 }}>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 12, mb: 1 }}>CURRENTLY ASSIGNED ANALYST</Typography>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 700, fontSize: 17 }}>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 12, mb: 1 }}>CURRENTLY ASSIGNED ANALYST</Typography>
+                  <Typography sx={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 17 }}>
                     {analystName(assignedAnalystInfo)}
                   </Typography>
                 </Paper>
@@ -171,12 +171,12 @@ function AssignIncidentContent() {
               </Box>
             )}
 
-            <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+            <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
               {isAlreadyAssigned ? "Select New Analyst to Reassign" : "Select Analyst"}
             </Typography>
 
             {analysts.length === 0 ? (
-              <Typography sx={{ color: "#9CA3AF" }}>No analysts available.</Typography>
+              <Typography sx={{ color: "var(--text-secondary)" }}>No analysts available.</Typography>
             ) : (
               analysts.map((analyst) => {
                 const aId = analyst.analystId ?? analyst.userId ?? analyst.id;
@@ -193,7 +193,7 @@ function AssignIncidentContent() {
                     sx={{
                       bgcolor: isSelected ? "#2563EB" : "#1E1E1E",
                       p: 2, mb: 2, borderRadius: 2, cursor: "pointer",
-                      "&:hover": { bgcolor: isSelected ? "#1D4ED8" : "#2A2A2A" },
+                      "&:hover": { bgcolor: isSelected ? "#1D4ED8" : "var(--bg-hover)" },
                     }}
                   >
                     <Box display="flex" justifyContent="space-between" alignItems="center">
@@ -201,17 +201,17 @@ function AssignIncidentContent() {
                         <Box sx={{
                           width: 40, height: 40, bgcolor: isSelected ? "#66BB6A" : "#4DA3FF",
                           borderRadius: 1, display: "flex", alignItems: "center",
-                          justifyContent: "center", color: "#FFFFFF", fontWeight: 700, mr: 2,
+                          justifyContent: "center", color: "var(--text-primary)", fontWeight: 700, mr: 2,
                         }}>
                           {initials}
                         </Box>
                         <Box>
-                          <Typography sx={{ color: "#FFFFFF", fontWeight: 700 }}>{name}</Typography>
-                          <Typography sx={{ color: "#D1D5DB", fontSize: 13 }}>
+                          <Typography sx={{ color: "var(--text-primary)", fontWeight: 700 }}>{name}</Typography>
+                          <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>
                             {count} active incidents · {avail(analyst)} availability
                           </Typography>
                           {analyst.email && (
-                            <Typography sx={{ color: "#9CA3AF", fontSize: 12 }}>{analyst.email}</Typography>
+                            <Typography sx={{ color: "var(--text-secondary)", fontSize: 12 }}>{analyst.email}</Typography>
                           )}
                         </Box>
                       </Box>
@@ -219,7 +219,7 @@ function AssignIncidentContent() {
                       <Chip
                         label={isSelected ? "Selected" : label}
                         size="small"
-                        sx={{ bgcolor: isSelected ? "transparent" : color, color: "#FFFFFF", fontWeight: 600 }}
+                        sx={{ bgcolor: isSelected ? "transparent" : color, color: "var(--text-primary)", fontWeight: 600 }}
                       />
                     </Box>
                   </Paper>

@@ -6,25 +6,32 @@ import {
   Avatar,
   Badge,
   Box,
+  Tooltip,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import SecurityIcon from "@mui/icons-material/Security";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
 
 import { useState, useEffect } from "react";
 import { getUnreadCount } from "../../services/notificationService";
 
 import { useAuth } from "../../contexts/AuthContext";
+import { useThemeMode } from "../../contexts/ThemeContext";
 import UserAvatar from "../common/UserAvatar";
 
 function ReporterTopbar({
   onMenuClick,
+  onMenuMouseEnter,
+  onMenuMouseLeave,
   username = "Reporter",
   role = "Reporter",
 }) {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { isDark, toggleTheme } = useThemeMode();
   const [unreadCount, setUnreadCount] = useState(0);
 
   const displayName = user?.firstName
@@ -58,7 +65,13 @@ function ReporterTopbar({
     >
       <Toolbar sx={{ minHeight: 64, height: 64 }}>
 
-        <IconButton edge="start" onClick={onMenuClick} sx={{ color: "#ffffff" }}>
+        <IconButton
+          edge="start"
+          onClick={onMenuClick}
+          onMouseEnter={onMenuMouseEnter}
+          onMouseLeave={onMenuMouseLeave}
+          sx={{ color: "#ffffff" }}
+        >
           <MenuIcon />
         </IconButton>
 
@@ -70,7 +83,13 @@ function ReporterTopbar({
 
         <Box sx={{ flexGrow: 1 }} />
 
-        <IconButton color="inherit" onClick={() => navigate("/reporter/notifications")}>
+        <Tooltip title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}>
+          <IconButton sx={{ color: "#fff" }} onClick={toggleTheme}>
+            {isDark ? <LightModeIcon /> : <DarkModeIcon />}
+          </IconButton>
+        </Tooltip>
+
+        <IconButton sx={{ color: "#fff" }} onClick={() => navigate("/reporter/notifications")}>
           <Badge badgeContent={unreadCount} color="error">
             <NotificationsIcon />
           </Badge>

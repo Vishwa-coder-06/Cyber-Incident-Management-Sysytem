@@ -88,17 +88,17 @@ function AnalystDashboardContent() {
     <Grid container spacing={3}>
       {/* Summary Cards */}
       <Grid size={{ xs: 12, md: 4 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-          <Typography sx={{ color: "#9CA3AF" }}>Assigned to you</Typography>
-          <Typography sx={{ color: "#FFFFFF", fontSize: 42, fontWeight: 700, mt: 2 }}>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+          <Typography sx={{ color: "var(--text-secondary)" }}>Assigned to you</Typography>
+          <Typography sx={{ color: "var(--text-primary)", fontSize: 42, fontWeight: 700, mt: 2 }}>
             {data?.assignedToYou ?? 0}
           </Typography>
         </Paper>
       </Grid>
 
       <Grid size={{ xs: 12, md: 4 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-          <Typography sx={{ color: "#9CA3AF" }}>Resolved this week</Typography>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+          <Typography sx={{ color: "var(--text-secondary)" }}>Resolved this week</Typography>
           <Typography sx={{ color: "#4ADE80", fontSize: 42, fontWeight: 700, mt: 2 }}>
             {data?.resolvedThisWeek ?? 0}
           </Typography>
@@ -106,8 +106,8 @@ function AnalystDashboardContent() {
       </Grid>
 
       <Grid size={{ xs: 12, md: 4 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
-          <Typography sx={{ color: "#9CA3AF" }}>Avg resolution time</Typography>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3 }}>
+          <Typography sx={{ color: "var(--text-secondary)" }}>Avg resolution time</Typography>
           <Typography sx={{ color: "#F59E0B", fontSize: 42, fontWeight: 700, mt: 2 }}>
             {data?.averageResolutionTime != null
               ? (String(data.averageResolutionTime).endsWith("h")
@@ -120,13 +120,13 @@ function AnalystDashboardContent() {
 
       {/* Active Incidents */}
       <Grid size={{ xs: 12, md: 6 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, height: "100%" }}>
-          <Typography sx={{ color: "#FFFFFF", fontSize: 24, fontWeight: 700, mb: 3 }}>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, height: "100%" }}>
+          <Typography sx={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 700, mb: 3 }}>
             Active Incidents
           </Typography>
 
           {incidents.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF" }}>No active incidents.</Typography>
+            <Typography sx={{ color: "var(--text-secondary)" }}>No active incidents.</Typography>
           ) : (
             incidents.map((incident) => {
               const id = incident.incidentId ?? incident.id;
@@ -139,21 +139,21 @@ function AnalystDashboardContent() {
                     cursor: "pointer",
                     p: 1.5,
                     borderRadius: 1.5,
-                    "&:hover": { bgcolor: "#343434" },
+                    "&:hover": { bgcolor: "var(--bg-hover)" },
                     transition: "background 0.2s",
                   }}
                 >
-                  <Typography sx={{ color: "#9CA3AF" }} fontSize={13}>
+                  <Typography sx={{ color: "var(--text-secondary)" }} fontSize={13}>
                     #INC-{id}
                   </Typography>
                   <Box display="flex" justifyContent="space-between" alignItems="center" mt={0.5}>
-                    <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>
+                    <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>
                       {incident.title}
                     </Typography>
                     <Chip
                       label={incident.severity}
                       size="small"
-                      sx={{ bgcolor: severityColor(incident.severity), color: "#FFFFFF", fontWeight: 600 }}
+                      sx={{ bgcolor: severityColor(incident.severity), color: "var(--text-primary)", fontWeight: 600 }}
                     />
                   </Box>
                   <Divider sx={{ mt: 1.5, bgcolor: "#444" }} />
@@ -167,13 +167,13 @@ function AnalystDashboardContent() {
 
       {/* Recent KB Articles */}
       <Grid size={{ xs: 12, md: 6 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, height: "100%" }}>
-          <Typography sx={{ color: "#FFFFFF", fontSize: 24, fontWeight: 700, mb: 3 }}>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, height: "100%" }}>
+          <Typography sx={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 700, mb: 3 }}>
             Recent KB Articles
           </Typography>
 
           {articles.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF" }}>No recent articles.</Typography>
+            <Typography sx={{ color: "var(--text-secondary)" }}>No recent articles.</Typography>
           ) : (
             articles.map((article) => {
               const artId = article.id ?? article.articleId;
@@ -186,17 +186,17 @@ function AnalystDashboardContent() {
                     cursor: "pointer",
                     borderRadius: 1,
                     p: 1,
-                    "&:hover": { bgcolor: "#343434" },
+                    "&:hover": { bgcolor: "var(--bg-hover)" },
                     transition: "background 0.2s",
                   }}
                 >
                   <Box display="flex">
                     <DescriptionIcon sx={{ color: "#4ADE80", mr: 2, mt: 0.5 }} />
                     <Box>
-                      <Typography sx={{ color: "#ffffff", fontWeight: 600 }}>
+                      <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>
                         {article.title}
                       </Typography>
-                      <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>
+                      <Typography sx={{ color: "var(--text-secondary)", fontSize: 14 }}>
                         {article.category ?? ""}{article.viewCount != null ? ` · ${article.viewCount} views` : ""}
                       </Typography>
                     </Box>

@@ -37,8 +37,8 @@ function AdminDashboardContent() {
       {/* Summary Cards */}
       {cards.map((card) => (
         <Grid size={{ xs: 12, md: 3 }} key={card.title}>
-          <Paper sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-            <Typography sx={{ color: "#9CA3AF" }}>{card.title}</Typography>
+          <Paper sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+            <Typography sx={{ color: "var(--text-secondary)" }}>{card.title}</Typography>
             <Typography variant="h3" fontWeight={700} sx={{ color: card.color, mt: 1 }}>
               {card.value}
             </Typography>
@@ -48,13 +48,13 @@ function AdminDashboardContent() {
 
       {/* Incident Trend */}
       <Grid size={{ xs: 12, md: 6 }}>
-        <Paper sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, height: "100%" }}>
-          <Typography variant="h6" fontWeight={700} mb={4} sx={{ color: "#fff" }}>
+        <Paper sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, height: "100%" }}>
+          <Typography variant="h6" fontWeight={700} mb={4} sx={{ color: "var(--text-primary)" }}>
             Incident Trend (Last 7 Days)
           </Typography>
 
           {chart.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF" }}>No trend data available.</Typography>
+            <Typography sx={{ color: "var(--text-secondary)" }}>No trend data available.</Typography>
           ) : (
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 220 }}>
               {chart.map((item, i) => {
@@ -64,7 +64,7 @@ function AdminDashboardContent() {
                 return (
                   <Box key={label} sx={{ textAlign: "center" }}>
                     <Box sx={{ width: 22, height: barH, bgcolor: "#3B82F6", borderRadius: 1, mb: 1 }} />
-                    <Typography fontSize={12} sx={{ color: "#9CA3AF" }}>{label}</Typography>
+                    <Typography fontSize={12} sx={{ color: "var(--text-secondary)" }}>{label}</Typography>
                   </Box>
                 );
               })}
@@ -75,20 +75,20 @@ function AdminDashboardContent() {
 
       {/* Recent Audit Events */}
       <Grid size={{ xs: 12, md: 6 }}>
-        <Paper sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3, height: "100%" }}>
-          <Typography variant="h6" fontWeight={700} mb={3} sx={{ color: "#fff" }}>
+        <Paper sx={{ bgcolor: "var(--bg-card)", borderRadius: 2, p: 3, height: "100%" }}>
+          <Typography variant="h6" fontWeight={700} mb={3} sx={{ color: "var(--text-primary)" }}>
             Recent Audit Events
           </Typography>
 
           {audits.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF" }}>No recent audit events.</Typography>
+            <Typography sx={{ color: "var(--text-secondary)" }}>No recent audit events.</Typography>
           ) : (
             audits.map((audit, i) => (
               <Box key={audit.id ?? i} mb={2}>
-                <Typography fontSize={12} sx={{ color: "#9CA3AF" }}>
+                <Typography fontSize={12} sx={{ color: "var(--text-secondary)" }}>
                   {audit.createdAt ? new Date(audit.createdAt).toLocaleString() : ""}
                 </Typography>
-                <Typography sx={{ color: "#DDDDDD" }} mt={1}>
+                <Typography sx={{ color: "var(--text-secondary)" }} mt={1}>
                   {audit.description ?? audit.action ?? ""}
                 </Typography>
                 <Divider sx={{ mt: 2 }} />

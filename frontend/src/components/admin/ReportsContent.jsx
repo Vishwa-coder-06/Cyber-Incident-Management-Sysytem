@@ -6,8 +6,8 @@ import { getAdminReport } from "../../services/reportService";
 
 function StatCard({ label, value, color }) {
   return (
-    <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2, height: "100%" }}>
-      <Typography sx={{ color: "#9CA3AF", fontSize: 14 }}>{label}</Typography>
+    <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2, height: "100%" }}>
+      <Typography sx={{ color: "var(--text-secondary)", fontSize: 14 }}>{label}</Typography>
       <Typography variant="h3" sx={{ color, fontWeight: 700, mt: 1 }}>{value ?? "—"}</Typography>
     </Paper>
   );
@@ -55,8 +55,8 @@ function ReportsContent() {
 
       {/* Severity Breakdown */}
       <Grid size={{ xs: 12, md: 6 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-          <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+          <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
             Severity Breakdown
           </Typography>
 
@@ -67,7 +67,7 @@ function ReportsContent() {
             { label: "Low",      value: report?.low,      color: "#22C55E" },
           ].map(({ label, value, color }) => (
             <Box key={label} sx={{ display: "flex", justifyContent: "space-between", mb: 2 }}>
-              <Typography sx={{ color: "#9CA3AF" }}>{label}</Typography>
+              <Typography sx={{ color: "var(--text-secondary)" }}>{label}</Typography>
               <Typography sx={{ color, fontWeight: 700 }}>{value ?? "—"}</Typography>
             </Box>
           ))}
@@ -76,13 +76,13 @@ function ReportsContent() {
 
       {/* Top Affected Systems */}
       <Grid size={{ xs: 12, md: 6 }}>
-        <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", p: 3, borderRadius: 2 }}>
-          <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 700, mb: 3 }}>
+        <Paper elevation={0} sx={{ bgcolor: "var(--bg-card)", p: 3, borderRadius: 2 }}>
+          <Typography variant="h6" sx={{ color: "var(--text-primary)", fontWeight: 700, mb: 3 }}>
             Top Affected Systems
           </Typography>
 
           {topSystems.length === 0 ? (
-            <Typography sx={{ color: "#9CA3AF" }}>No data available.</Typography>
+            <Typography sx={{ color: "var(--text-secondary)" }}>No data available.</Typography>
           ) : (
             topSystems.map((sys, i) => {
               const name  = sys.system ?? sys.name  ?? sys[0] ?? `System ${i + 1}`;
@@ -91,8 +91,8 @@ function ReportsContent() {
               return (
                 <Box key={name} mb={2}>
                   <Box sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}>
-                    <Typography sx={{ color: "#9CA3AF" }}>{name}</Typography>
-                    <Typography sx={{ color: "#FFFFFF", fontWeight: 600 }}>{count}</Typography>
+                    <Typography sx={{ color: "var(--text-secondary)" }}>{name}</Typography>
+                    <Typography sx={{ color: "var(--text-primary)", fontWeight: 600 }}>{count}</Typography>
                   </Box>
                   <Box sx={{ height: 6, bgcolor: "#444", borderRadius: 3 }}>
                     <Box sx={{ height: 6, width: `${pct}%`, bgcolor: "#3B82F6", borderRadius: 3 }} />

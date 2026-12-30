@@ -11,8 +11,10 @@ import {
 import EvidenceUpload from "./EvidenceUpload";
 import ReportIncidentActions from "./ReportIncidentActions";
 import { submitIncident, saveDraftIncident } from "../../../services/incidentService";
+import { useThemeMode } from "../../../contexts/ThemeContext";
 
 function ReportIncidentForm() {
+  const { colors } = useThemeMode();
   const [form, setForm] = useState({
     title: "",
     affectedSystem: "",
@@ -24,16 +26,16 @@ function ReportIncidentForm() {
 
   const inputStyle = {
     "& .MuiOutlinedInput-root": {
-      bgcolor: "#2D2D2D",
+      bgcolor: colors.inputBg,
       borderRadius: 2,
-      "& fieldset": { borderColor: "#555555" },
+      "& fieldset": { borderColor: colors.inputBorder },
       "&:hover fieldset": { borderColor: "#1565C0" },
       "&.Mui-focused fieldset": { borderColor: "#1565C0", borderWidth: 2 },
     },
-    "& input": { color: "#FFFFFF" },
-    "& textarea": { color: "#FFFFFF" },
-    "& input::placeholder": { color: "#9CA3AF", opacity: 1 },
-    "& textarea::placeholder": { color: "#9CA3AF", opacity: 1 },
+    "& input": { color: colors.textPrimary },
+    "& textarea": { color: colors.textPrimary },
+    "& input::placeholder": { color: colors.textSecondary, opacity: 1 },
+    "& textarea::placeholder": { color: colors.textSecondary, opacity: 1 },
   };
 
   const handleChange = (field) => (e) =>
@@ -82,12 +84,12 @@ function ReportIncidentForm() {
 
   return (
     <>
-      <Paper elevation={0} sx={{ bgcolor: "#1E1E1E", p: 4, borderRadius: 2 }}>
+      <Paper elevation={0} sx={{ bgcolor: colors.surfaceBg, border: `1px solid ${colors.border}`, p: 4, borderRadius: 2 }}>
         <Grid container spacing={3}>
 
           {/* Incident Title */}
           <Grid size={12}>
-            <Typography sx={{ color: "#FFFFFF", fontSize: 15, fontWeight: 600, mb: 1 }}>
+            <Typography sx={{ color: colors.textPrimary, fontSize: 15, fontWeight: 600, mb: 1 }}>
               Incident title
             </Typography>
             <TextField
@@ -101,7 +103,7 @@ function ReportIncidentForm() {
 
           {/* Affected System */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography sx={{ color: "#FFFFFF", fontSize: 15, fontWeight: 600, mb: 1 }}>
+            <Typography sx={{ color: colors.textPrimary, fontSize: 15, fontWeight: 600, mb: 1 }}>
               Affected system
             </Typography>
             <TextField
@@ -115,7 +117,7 @@ function ReportIncidentForm() {
 
           {/* Date & Time */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography sx={{ color: "#FFFFFF", fontSize: 15, fontWeight: 600, mb: 1 }}>
+            <Typography sx={{ color: colors.textPrimary, fontSize: 15, fontWeight: 600, mb: 1 }}>
               Date & time of incident
             </Typography>
             <TextField
@@ -129,7 +131,7 @@ function ReportIncidentForm() {
 
           {/* Description */}
           <Grid size={12}>
-            <Typography sx={{ color: "#FFFFFF", fontSize: 15, fontWeight: 600, mb: 1 }}>
+            <Typography sx={{ color: colors.textPrimary, fontSize: 15, fontWeight: 600, mb: 1 }}>
               Description
             </Typography>
             <TextField

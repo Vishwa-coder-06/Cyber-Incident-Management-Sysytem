@@ -14,6 +14,7 @@ import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
 
 import { getMyNotifications, markAllRead, markOneRead } from "../../services/notificationService";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 function getIcon(type) {
   const t = (type || "").toUpperCase();
@@ -40,6 +41,7 @@ function timeAgo(dateStr) {
 }
 
 function NotificationsContent() {
+  const { colors, isDark } = useThemeMode();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [marking, setMarking] = useState(false);
@@ -81,9 +83,9 @@ function NotificationsContent() {
   };
 
   return (
-    <Paper elevation={0} sx={{ bgcolor: "#2B2B2B", borderRadius: 2, p: 3 }}>
+    <Paper elevation={0} sx={{ bgcolor: colors.cardBg, border: `1px solid ${colors.border}`, borderRadius: 2, p: 3 }}>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
-        <Typography variant="h6" sx={{ color: "#FFFFFF", fontWeight: 600 }}>
+        <Typography variant="h6" sx={{ color: colors.textPrimary, fontWeight: 600 }}>
           All notifications
         </Typography>
 
@@ -92,8 +94,8 @@ function NotificationsContent() {
           disabled={marking}
           onClick={handleMarkAll}
           sx={{
-            color: "#FFFFFF",
-            borderColor: "#555555",
+            color: colors.textPrimary,
+            borderColor: colors.inputBorder,
             textTransform: "none",
             "&:hover": { borderColor: "#1565C0" },
           }}
@@ -107,7 +109,7 @@ function NotificationsContent() {
           <CircularProgress size={28} />
         </Box>
       ) : notifications.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+        <Typography sx={{ color: colors.textSecondary, textAlign: "center", py: 4 }}>
           No notifications.
         </Typography>
       ) : (
@@ -122,7 +124,7 @@ function NotificationsContent() {
                 py: 2,
                 opacity: item.status === "READ" ? 0.6 : 1,
                 cursor: item.status === "READ" ? "default" : "pointer",
-                "&:hover": item.status === "READ" ? {} : { bgcolor: "rgba(255,255,255,0.04)", borderRadius: 1 },
+                "&:hover": item.status === "READ" ? {} : { bgcolor: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)", borderRadius: 1 },
               }}
             >
               {/* Left */}
@@ -132,23 +134,23 @@ function NotificationsContent() {
                 </Avatar>
 
                 <Box>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 600, fontSize: 16 }}>
+                  <Typography sx={{ color: colors.textPrimary, fontWeight: 600, fontSize: 16 }}>
                     {item.title}
                   </Typography>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 14, mt: 0.5 }}>
+                  <Typography sx={{ color: colors.textSecondary, fontSize: 14, mt: 0.5 }}>
                     {item.message}
                   </Typography>
                 </Box>
               </Box>
 
               {/* Right */}
-              <Typography sx={{ color: "#808080", fontSize: 13, textAlign: "right", minWidth: 60 }}>
+              <Typography sx={{ color: colors.textMuted, fontSize: 13, textAlign: "right", minWidth: 60 }}>
                 {timeAgo(item.createdAt)}
               </Typography>
             </Box>
 
             {index !== notifications.length - 1 && (
-              <Divider sx={{ borderColor: "#3A3A3A" }} />
+              <Divider sx={{ borderColor: colors.border }} />
             )}
           </Box>
         ))

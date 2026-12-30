@@ -10,6 +10,7 @@ import {
 
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import MailIcon from "@mui/icons-material/Mail";
@@ -20,10 +21,11 @@ import LogoutIcon from "@mui/icons-material/Logout";
 
 const drawerWidth = 260;
 
-function ManagerSidebar({ open, onClose }) {
+function ManagerSidebar({ open, onClose, onMouseEnter, onMouseLeave }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { logout } = useAuth();
+  const { colors, isDark } = useThemeMode();
 
   const handleLogout = () => {
     logout();
@@ -64,11 +66,18 @@ function ManagerSidebar({ open, onClose }) {
       open={open}
       onClose={onClose}
       variant="temporary"
+      hideBackdrop
+      ModalProps={{ disableScrollLock: true, disableEnforceFocus: true, disableAutoFocus: true }}
+      slotProps={{ paper: { onMouseEnter, onMouseLeave } }}
       sx={{
+        pointerEvents: "none",
         "& .MuiDrawer-paper": {
+          pointerEvents: "auto",
           width: drawerWidth,
-          bgcolor: "#1E1E1E",
-          color: "#FFFFFF",
+          bgcolor: colors.sidebarBg,
+          color: colors.textPrimary,
+          borderRight: `1px solid ${colors.border}`,
+          boxShadow: "4px 0 20px rgba(0,0,0,0.25)",
           top: "64px",
           height: "calc(100% - 64px)",
         },
@@ -80,7 +89,7 @@ function ManagerSidebar({ open, onClose }) {
         sx={{
           px: 3,
           pb: 2,
-          color: "#9CA3AF",
+          color: colors.textSecondary,
           fontSize: 12,
           fontWeight: 600,
         }}
@@ -89,10 +98,12 @@ function ManagerSidebar({ open, onClose }) {
       </Typography>
 
       <List>
-        {menuItems.map((item) => (
+        {menuItems.map((item) => {
+          const isSelected = location.pathname === item.path;
+          return (
           <ListItemButton
             key={item.text}
-            selected={location.pathname === item.path}
+            selected={isSelected}
             onClick={() => {
               navigate(item.path);
               onClose();
@@ -101,9 +112,11 @@ function ManagerSidebar({ open, onClose }) {
               mx: 2,
               mb: 1,
               borderRadius: 2,
+              color: isSelected ? "#FFFFFF" : colors.textPrimary,
 
               "&.Mui-selected": {
                 bgcolor: "#6C3CE9",
+                color: "#FFFFFF",
               },
 
               "&.Mui-selected:hover": {
@@ -111,13 +124,13 @@ function ManagerSidebar({ open, onClose }) {
               },
 
               "&:hover": {
-                bgcolor: "#6d3ce98d",
+                bgcolor: isDark ? "#6d3ce98d" : "rgba(108, 60, 233, 0.12)",
               },
             }}
           >
             <ListItemIcon
               sx={{
-                color: "#FFFFFF",
+                color: isSelected ? "#FFFFFF" : colors.iconColor,
               }}
             >
               {item.icon}
@@ -125,7 +138,8 @@ function ManagerSidebar({ open, onClose }) {
 
             <ListItemText primary={item.text} />
           </ListItemButton>
-        ))}
+          );
+        })}
 
         <ListItemButton
           onClick={handleLogout}

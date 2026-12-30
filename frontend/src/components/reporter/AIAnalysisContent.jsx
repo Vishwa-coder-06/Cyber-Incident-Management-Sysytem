@@ -9,8 +9,10 @@ import CloseIcon from "@mui/icons-material/Close";
 import { getMyIncidents } from "../../services/incidentService";
 import { analyzeIncident } from "../../services/aiService";
 import { getPlaybooks } from "../../services/knowledgeService";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 function AIAnalysisContent() {
+  const { colors, isDark } = useThemeMode();
   const [incidents, setIncidents] = useState([]);
   const [loadingList, setLoadingList] = useState(true);
   const [selectedIncident, setSelectedIncident] = useState(null);
@@ -102,18 +104,18 @@ function AIAnalysisContent() {
     return (
       <Box sx={{ maxWidth: 950, mx: "auto", py: 5 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 0.5 }}>
-          <Typography variant="h4" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+          <Typography variant="h4" sx={{ color: colors.textPrimary, fontWeight: 700 }}>
             AI Analysis
           </Typography>
         </Box>
-        <Typography sx={{ color: "#9CA3AF", mt: 0.5, mb: 4 }}>
+        <Typography sx={{ color: colors.textSecondary, mt: 0.5, mb: 4 }}>
           Select an incident to run AI-powered threat analysis.
         </Typography>
 
         {loadingList ? (
           <Box sx={{ display: "flex", justifyContent: "center", py: 6 }}><CircularProgress /></Box>
         ) : incidents.length === 0 ? (
-          <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+          <Typography sx={{ color: colors.textSecondary, textAlign: "center", py: 4 }}>
             No incidents found.
           </Typography>
         ) : (
@@ -124,8 +126,8 @@ function AIAnalysisContent() {
                 key={id}
                 elevation={0}
                 sx={{
-                  bgcolor: "#292929",
-                  border: "1px solid #444",
+                  bgcolor: isDark ? "#292929" : colors.cardBg,
+                  border: `1px solid ${colors.border}`,
                   borderRadius: 2,
                   p: 2.5,
                   mb: 2,
@@ -137,12 +139,12 @@ function AIAnalysisContent() {
                 }}
               >
                 <Box>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>#INC-{id}</Typography>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 600, mt: 0.5 }}>
+                  <Typography sx={{ color: colors.textSecondary, fontSize: 13 }}>#INC-{id}</Typography>
+                  <Typography sx={{ color: colors.textPrimary, fontWeight: 600, mt: 0.5 }}>
                     {incident.title}
                   </Typography>
                   {incident.status && (
-                    <Typography sx={{ color: "#9CA3AF", fontSize: 13, mt: 0.3 }}>
+                    <Typography sx={{ color: colors.textSecondary, fontSize: 13, mt: 0.3 }}>
                       Status: {incident.status}
                     </Typography>
                   )}
@@ -164,8 +166,8 @@ function AIAnalysisContent() {
                     onClick={() => handleViewAnalysis(incident)}
                     startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
                     sx={{
-                      color: "#FFFFFF",
-                      borderColor: "#666",
+                      color: colors.textPrimary,
+                      borderColor: colors.inputBorder,
                       textTransform: "none",
                       "&:hover": { borderColor: "#A78BFA", bgcolor: "#A78BFA15" },
                     }}
@@ -189,23 +191,23 @@ function AIAnalysisContent() {
     <>
       <Box sx={{ maxWidth: 950, mx: "auto", py: 5 }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 0.5 }}>
-          <Typography variant="h4" sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+          <Typography variant="h4" sx={{ color: colors.textPrimary, fontWeight: 700 }}>
             AI Analysis Result
           </Typography>
         </Box>
-        <Typography sx={{ color: "#9CA3AF", mt: 0.5, mb: 3 }}>
+        <Typography sx={{ color: colors.textSecondary, mt: 0.5, mb: 3 }}>
           #INC-{id} — {selectedIncident.title}
         </Typography>
 
         {loadingAnalysis ? (
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", py: 6, gap: 2 }}>
             <CircularProgress size={28} sx={{ color: "#A78BFA" }} />
-            <Typography sx={{ color: "#9CA3AF" }}>Analyzing incident with SecureOps AI...</Typography>
+            <Typography sx={{ color: "var(--text-secondary)" }}>Analyzing incident with SecureOps AI...</Typography>
           </Box>
         ) : error ? (
           <Paper elevation={0} sx={{ bgcolor: "#2B0000", border: "1px solid #7F2929", borderRadius: 2, p: 3 }}>
             <Typography sx={{ color: "#EF4444" }}>{error}</Typography>
-            <Button variant="outlined" sx={{ mt: 2, color: "#FFFFFF", borderColor: "#555", textTransform: "none" }}
+            <Button variant="outlined" sx={{ mt: 2, color: "var(--text-primary)", borderColor: "var(--border-color)", textTransform: "none" }}
               onClick={() => { setSelectedIncident(null); setError(""); }}>
               Back to incidents
             </Button>
@@ -228,23 +230,23 @@ function AIAnalysisContent() {
 
             {/* Category + Severity + Confidence */}
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr 1fr" }, gap: 2.5, mb: 2.5 }}>
-              <Paper elevation={0} sx={{ bgcolor: "#292929", border: "1px solid #444", borderRadius: 2, p: 2.5 }}>
-                <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>ATTACK TYPE</Typography>
-                <Typography sx={{ color: "#FFFFFF", fontWeight: 700, fontSize: 18 }}>
+              <Paper elevation={0} sx={{ bgcolor: isDark ? "#292929" : colors.cardBg, border: `1px solid ${colors.border}`, borderRadius: 2, p: 2.5 }}>
+                <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>ATTACK TYPE</Typography>
+                <Typography sx={{ color: colors.textPrimary, fontWeight: 700, fontSize: 18 }}>
                   {analysis.attackType ?? "—"}
                 </Typography>
               </Paper>
 
-              <Paper elevation={0} sx={{ bgcolor: "#351D1D", border: "1px solid #7F2929", borderRadius: 2, p: 2.5 }}>
-                <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>SEVERITY</Typography>
+              <Paper elevation={0} sx={{ bgcolor: isDark ? "#351D1D" : "#FEF2F2", border: `1px solid ${isDark ? "#7F2929" : "#FECACA"}`, borderRadius: 2, p: 2.5 }}>
+                <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>SEVERITY</Typography>
                 <Typography sx={{ color: severityColor(analysis.severity), fontWeight: 700, fontSize: 18 }}>
                   {analysis.severity ?? selectedIncident.severity ?? "—"}
                 </Typography>
               </Paper>
 
-              <Paper elevation={0} sx={{ bgcolor: "#1A2E26", border: "1px solid #2E7D32", borderRadius: 2, p: 2.5 }}>
-                <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>CONFIDENCE SCORE</Typography>
-                <Typography sx={{ color: "#4ADE80", fontWeight: 700, fontSize: 18 }}>
+              <Paper elevation={0} sx={{ bgcolor: isDark ? "#1A2E26" : "#ECFDF5", border: `1px solid ${isDark ? "#2E7D32" : "#A7F3D0"}`, borderRadius: 2, p: 2.5 }}>
+                <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>CONFIDENCE SCORE</Typography>
+                <Typography sx={{ color: isDark ? "#4ADE80" : "#15803D", fontWeight: 700, fontSize: 18 }}>
                   {analysis.confidence != null
                     ? `${(analysis.confidence > 1 ? analysis.confidence : analysis.confidence * 100).toFixed(1)}%`
                     : "N/A"}
@@ -253,29 +255,29 @@ function AIAnalysisContent() {
             </Box>
 
             {/* Root Cause */}
-            <Paper elevation={0} sx={{ bgcolor: "#292929", border: "1px solid #444", borderRadius: 2, p: 2.5, mb: 2.5 }}>
-              <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>PROBABLE ROOT CAUSE</Typography>
-              <Typography sx={{ color: "#FFFFFF", lineHeight: 1.7 }}>
+            <Paper elevation={0} sx={{ bgcolor: isDark ? "#292929" : colors.cardBg, border: `1px solid ${colors.border}`, borderRadius: 2, p: 2.5, mb: 2.5 }}>
+              <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>PROBABLE ROOT CAUSE</Typography>
+              <Typography sx={{ color: colors.textPrimary, lineHeight: 1.7 }}>
                 {analysis.rootCause ?? "No root cause identified."}
               </Typography>
             </Paper>
 
             {/* Immediate Advice + Playbook */}
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 2.5, mb: 2.5 }}>
-              <Paper elevation={0} sx={{ bgcolor: "#292929", border: "1px solid #444", borderRadius: 2, p: 2.5 }}>
-                <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>IMMEDIATE ADVICE</Typography>
+              <Paper elevation={0} sx={{ bgcolor: isDark ? "#292929" : colors.cardBg, border: `1px solid ${colors.border}`, borderRadius: 2, p: 2.5 }}>
+                <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>IMMEDIATE ADVICE</Typography>
                 {(analysis.immediateAdvice ?? analysis.recommendation ?? "").split(". ")
                   .filter(Boolean)
                   .map((step, i) => (
                     <Box key={i} sx={{ display: "flex", gap: 1, mb: 0.8 }}>
                       <Typography sx={{ color: "#A78BFA", minWidth: 20, fontWeight: 700 }}>{i + 1}.</Typography>
-                      <Typography sx={{ color: "#D1D5DB", lineHeight: 1.5 }}>{step.endsWith(".") ? step : `${step}.`}</Typography>
+                      <Typography sx={{ color: colors.textSecondary, lineHeight: 1.5 }}>{step.endsWith(".") ? step : `${step}.`}</Typography>
                     </Box>
                   ))}
               </Paper>
 
-              <Paper elevation={0} sx={{ bgcolor: "#292929", border: "1px solid #444", borderRadius: 2, p: 2.5 }}>
-                <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>RECOMMENDED PLAYBOOK</Typography>
+              <Paper elevation={0} sx={{ bgcolor: isDark ? "#292929" : colors.cardBg, border: `1px solid ${colors.border}`, borderRadius: 2, p: 2.5 }}>
+                <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>RECOMMENDED PLAYBOOK</Typography>
                 <Box
                   sx={{
                     display: "flex", alignItems: "center", gap: 1,
@@ -305,10 +307,10 @@ function AIAnalysisContent() {
 
             {/* Top Similar Historical Incidents */}
             {Array.isArray(analysis.similarIncidents) && analysis.similarIncidents.length > 0 && (
-              <Paper elevation={0} sx={{ bgcolor: "#292929", border: "1px solid #444", borderRadius: 2, p: 2.5, mb: 3 }}>
-                <Typography sx={{ color: "#777", fontSize: 12, fontWeight: 700, mb: 1.5 }}>SIMILAR HISTORICAL INCIDENTS</Typography>
+              <Paper elevation={0} sx={{ bgcolor: isDark ? "#292929" : colors.cardBg, border: `1px solid ${colors.border}`, borderRadius: 2, p: 2.5, mb: 3 }}>
+                <Typography sx={{ color: colors.textMuted, fontSize: 12, fontWeight: 700, mb: 1.5 }}>SIMILAR HISTORICAL INCIDENTS</Typography>
                 {analysis.similarIncidents.map((sim, idx) => (
-                  <Box key={idx} sx={{ mb: idx < analysis.similarIncidents.length - 1 ? 1.5 : 0, pb: idx < analysis.similarIncidents.length - 1 ? 1.5 : 0, borderBottom: idx < analysis.similarIncidents.length - 1 ? "1px solid #333" : "none" }}>
+                  <Box key={idx} sx={{ mb: idx < analysis.similarIncidents.length - 1 ? 1.5 : 0, pb: idx < analysis.similarIncidents.length - 1 ? 1.5 : 0, borderBottom: idx < analysis.similarIncidents.length - 1 ? `1px solid ${colors.border}` : "none" }}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <Typography sx={{ color: "#A78BFA", fontWeight: 600, fontSize: 14 }}>
                         {sim.category}
@@ -316,10 +318,10 @@ function AIAnalysisContent() {
                       <Chip
                         label={sim.similarity != null ? `${(sim.similarity > 1 ? sim.similarity : sim.similarity * 100).toFixed(1)}% Match` : "Match"}
                         size="small"
-                        sx={{ bgcolor: "#1E1040", color: "#C4A7FF", border: "1px solid #6545A3", fontSize: 11 }}
+                        sx={{ bgcolor: isDark ? "#1E1040" : "#EDE9FE", color: isDark ? "#C4A7FF" : "#5B21B6", border: "1px solid #6545A3", fontSize: 11 }}
                       />
                     </Box>
-                    <Typography sx={{ color: "#D1D5DB", fontSize: 13, mt: 0.5 }}>
+                    <Typography sx={{ color: colors.textSecondary, fontSize: 13, mt: 0.5 }}>
                       {sim.description}
                     </Typography>
                   </Box>
@@ -332,8 +334,8 @@ function AIAnalysisContent() {
               <Button
                 variant="outlined"
                 onClick={() => { setSelectedIncident(null); setAnalysis(null); }}
-                sx={{ color: "#FFFFFF", borderColor: "#666", py: 1.3, textTransform: "none", fontWeight: 600,
-                  "&:hover": { borderColor: "#FFFFFF" } }}
+                sx={{ color: colors.textPrimary, borderColor: colors.inputBorder, py: 1.3, textTransform: "none", fontWeight: 600,
+                  "&:hover": { borderColor: colors.textPrimary } }}
               >
                 ← Back to incidents
               </Button>
@@ -359,8 +361,8 @@ function AIAnalysisContent() {
         fullWidth
         PaperProps={{
           sx: {
-            bgcolor: "#1F1F1F",
-            color: "#FFFFFF",
+            bgcolor: "var(--bg-dialog)",
+            color: "var(--text-primary)",
             backgroundImage: "none",
           }
         }}
@@ -368,20 +370,20 @@ function AIAnalysisContent() {
         <DialogTitle
           sx={{
             display: "flex", justifyContent: "space-between", alignItems: "center",
-            bgcolor: "#1F1F1F",
-            borderBottom: "1px solid #333",
+            bgcolor: "var(--bg-dialog)",
+            borderBottom: "1px solid var(--border-color)",
             px: 3, py: 2,
           }}
         >
-          <Typography variant="h6" sx={{ fontWeight: 700, color: "#FFFFFF" }}>
+          <Typography variant="h6" sx={{ fontWeight: 700, color: "var(--text-primary)" }}>
             {playbookDialog.playbook?.name ?? playbookDialog.playbook?.title ?? "Playbook Details"}
           </Typography>
           <IconButton onClick={closePlaybookDialog}>
-            <CloseIcon sx={{ color: "#9CA3AF" }} />
+            <CloseIcon sx={{ color: "var(--text-secondary)" }} />
           </IconButton>
         </DialogTitle>
 
-        <DialogContent sx={{ bgcolor: "#1F1F1F", px: 3, py: 2.5 }}>
+        <DialogContent sx={{ bgcolor: "var(--bg-dialog)", px: 3, py: 2.5 }}>
           {playbookDialog.loading ? (
             <Box sx={{ display: "flex", justifyContent: "center", py: 3 }}>
               <CircularProgress size={28} />
@@ -390,7 +392,7 @@ function AIAnalysisContent() {
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
               {playbookDialog.playbook?.category && (
                 <Box>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 12, fontWeight: 700, mb: 0.5 }}>CATEGORY</Typography>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 700, mb: 0.5 }}>CATEGORY</Typography>
                   <Chip
                     label={playbookDialog.playbook.category}
                     size="small"
@@ -401,20 +403,20 @@ function AIAnalysisContent() {
 
               {playbookDialog.playbook?.description && (
                 <Box>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 12, fontWeight: 700, mb: 0.5 }}>DESCRIPTION</Typography>
-                  <Typography sx={{ color: "#D1D5DB", lineHeight: 1.6 }}>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 700, mb: 0.5 }}>DESCRIPTION</Typography>
+                  <Typography sx={{ color: "var(--text-secondary)", lineHeight: 1.6 }}>
                     {playbookDialog.playbook.description}
                   </Typography>
                 </Box>
               )}
 
               <Box>
-                <Typography sx={{ color: "#9CA3AF", fontSize: 12, fontWeight: 700, mb: 1 }}>CONTAINMENT STEPS</Typography>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 12, fontWeight: 700, mb: 1 }}>CONTAINMENT STEPS</Typography>
                 {Array.isArray(playbookDialog.playbook?.steps) && playbookDialog.playbook.steps.length > 0 ? (
                   playbookDialog.playbook.steps.map((step, idx) => (
                     <Box key={idx} sx={{ display: "flex", gap: 1.5, mb: 1 }}>
                       <Typography sx={{ color: "#42A5F5", fontWeight: 700, minWidth: 20 }}>{idx + 1}.</Typography>
-                      <Typography sx={{ color: "#FFFFFF", lineHeight: 1.5 }}>
+                      <Typography sx={{ color: "var(--text-primary)", lineHeight: 1.5 }}>
                         {typeof step === "string" ? step : step.name ?? step.title ?? JSON.stringify(step)}
                       </Typography>
                     </Box>
@@ -423,11 +425,11 @@ function AIAnalysisContent() {
                   playbookDialog.playbook.steps.split("\n").filter(Boolean).map((step, idx) => (
                     <Box key={idx} sx={{ display: "flex", gap: 1.5, mb: 1 }}>
                       <Typography sx={{ color: "#42A5F5", fontWeight: 700, minWidth: 20 }}>{idx + 1}.</Typography>
-                      <Typography sx={{ color: "#FFFFFF", lineHeight: 1.5 }}>{step}</Typography>
+                      <Typography sx={{ color: "var(--text-primary)", lineHeight: 1.5 }}>{step}</Typography>
                     </Box>
                   ))
                 ) : (
-                  <Typography sx={{ color: "#9CA3AF" }}>
+                  <Typography sx={{ color: "var(--text-secondary)" }}>
                     {playbookDialog.playbook?.name ?? playbookDialog.playbook?.title
                       ? "No containment steps defined."
                       : "Playbook details not available."}
@@ -436,7 +438,7 @@ function AIAnalysisContent() {
               </Box>
 
               {playbookDialog.playbook?.updatedAt && (
-                <Typography sx={{ color: "#9CA3AF", fontSize: 12 }}>
+                <Typography sx={{ color: "var(--text-secondary)", fontSize: 12 }}>
                   Last updated: {new Date(playbookDialog.playbook.updatedAt).toLocaleDateString()}
                 </Typography>
               )}
@@ -444,11 +446,11 @@ function AIAnalysisContent() {
           )}
         </DialogContent>
 
-        <DialogActions sx={{ px: 3, py: 2, bgcolor: "#1F1F1F", borderTop: "1px solid #333" }}>
+        <DialogActions sx={{ px: 3, py: 2, bgcolor: "var(--bg-dialog)", borderTop: "1px solid var(--border-color)" }}>
           <Button
             variant="outlined"
             onClick={closePlaybookDialog}
-            sx={{ color: "#FFFFFF", borderColor: "#555", textTransform: "none" }}
+            sx={{ color: "var(--text-primary)", borderColor: "var(--border-color)", textTransform: "none" }}
           >
             Close
           </Button>

@@ -45,7 +45,7 @@ function UserAvatar({ user, size = 36, sx = {}, ...props }) {
         width: size,
         height: size,
         bgcolor: photoUrl ? "transparent" : (sx.bgcolor ?? "rgba(255,255,255,0.25)"),
-        color: "#FFFFFF",
+        color: "var(--text-primary)",
         fontWeight: 700,
         fontSize: Math.max(12, Math.round(size * 0.42)),
         ...sx,

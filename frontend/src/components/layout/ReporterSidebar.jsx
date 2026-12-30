@@ -10,6 +10,7 @@ import {
 
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import ReportProblemIcon from "@mui/icons-material/ReportProblem";
@@ -22,10 +23,11 @@ import DescriptionIcon from "@mui/icons-material/Description";
 
 const drawerWidth = 260;
 
-function ReporterSidebar({ open, onClose }) {
+function ReporterSidebar({ open, onClose, onMouseEnter, onMouseLeave }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { logout } = useAuth();
+  const { colors, isDark } = useThemeMode();
 
   const handleLogout = () => {
     logout();
@@ -38,11 +40,15 @@ function ReporterSidebar({ open, onClose }) {
     mt: 1,
     borderRadius: 2,
     bgcolor: location.pathname === path ? "#166b37" : "transparent",
+    color: location.pathname === path ? "#FFFFFF" : colors.textPrimary,
+    "& .MuiListItemIcon-root": {
+      color: location.pathname === path ? "#FFFFFF" : colors.iconColor,
+    },
     "&:hover": {
       bgcolor:
         location.pathname === path
           ? "#166b37"
-          : "rgba(37, 146, 36, 0.35)",
+          : isDark ? "rgba(37, 146, 36, 0.35)" : "rgba(22, 107, 55, 0.12)",
     },
   });
 
@@ -51,11 +57,18 @@ function ReporterSidebar({ open, onClose }) {
       open={open}
       onClose={onClose}
       variant="temporary"
+      hideBackdrop
+      ModalProps={{ disableScrollLock: true, disableEnforceFocus: true, disableAutoFocus: true }}
+      slotProps={{ paper: { onMouseEnter, onMouseLeave } }}
       sx={{
+        pointerEvents: "none",
         "& .MuiDrawer-paper": {
+          pointerEvents: "auto",
           width: drawerWidth,
-          bgcolor: "#1E1E1E",
-          color: "#FFFFFF",
+          bgcolor: colors.sidebarBg,
+          color: colors.textPrimary,
+          borderRight: `1px solid ${colors.border}`,
+          boxShadow: "4px 0 20px rgba(0,0,0,0.25)",
           top: "64px",
           height: "calc(100% - 64px)",
         },
@@ -67,7 +80,7 @@ function ReporterSidebar({ open, onClose }) {
         sx={{
           px: 3,
           pb: 2,
-          color: "#9CA3AF",
+          color: colors.textSecondary,
           fontSize: 12,
           fontWeight: 600,
         }}
@@ -85,7 +98,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <DashboardIcon sx={{ color: "#FFFFFF" }} />
+            <DashboardIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Dashboard" />
         </ListItemButton>
@@ -99,7 +112,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <ReportProblemIcon sx={{ color: "#FFFFFF" }} />
+            <ReportProblemIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Report Incident" />
         </ListItemButton>
@@ -113,7 +126,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <SmartToyIcon sx={{ color: "#FFFFFF" }} />
+            <SmartToyIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="AI Analysis" />
         </ListItemButton>
@@ -127,7 +140,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <AssignmentIcon sx={{ color: "#FFFFFF" }} />
+            <AssignmentIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="My Incidents" />
         </ListItemButton>
@@ -141,7 +154,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <DescriptionIcon sx={{ color: "#FFFFFF" }} />
+            <DescriptionIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Incident Details" />
         </ListItemButton>
@@ -155,7 +168,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <NotificationsIcon sx={{ color: "#FFFFFF" }} />
+            <NotificationsIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Notifications" />
         </ListItemButton>
@@ -169,7 +182,7 @@ function ReporterSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <PersonIcon sx={{ color: "#FFFFFF" }} />
+            <PersonIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Profile" />
         </ListItemButton>

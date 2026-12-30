@@ -10,6 +10,7 @@ import {
 
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import GroupIcon from "@mui/icons-material/Group";
@@ -23,10 +24,11 @@ import PersonIcon from "@mui/icons-material/Person";
 
 const drawerWidth = 260;
 
-function AdminSidebar({ open, onClose }) {
+function AdminSidebar({ open, onClose, onMouseEnter, onMouseLeave }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { logout } = useAuth();
+  const { colors, isDark } = useThemeMode();
 
   const handleLogout = () => {
     logout();
@@ -41,12 +43,16 @@ function AdminSidebar({ open, onClose }) {
 
     bgcolor:
       location.pathname === path ? "#C62828" : "transparent",
+    color: location.pathname === path ? "#FFFFFF" : colors.textPrimary,
+    "& .MuiListItemIcon-root": {
+      color: location.pathname === path ? "#FFFFFF" : colors.iconColor,
+    },
 
     "&:hover": {
       bgcolor:
         location.pathname === path
           ? "#D32F2F"
-          : "rgba(241, 21, 21, 0.38)",
+          : isDark ? "rgba(241, 21, 21, 0.38)" : "rgba(198, 40, 40, 0.12)",
     },
   });
 
@@ -55,11 +61,18 @@ function AdminSidebar({ open, onClose }) {
       open={open}
       onClose={onClose}
       variant="temporary"
+      hideBackdrop
+      ModalProps={{ disableScrollLock: true, disableEnforceFocus: true, disableAutoFocus: true }}
+      slotProps={{ paper: { onMouseEnter, onMouseLeave } }}
       sx={{
+        pointerEvents: "none",
         "& .MuiDrawer-paper": {
+          pointerEvents: "auto",
           width: drawerWidth,
-          bgcolor: "#1E1E1E",
-          color: "#FFFFFF",
+          bgcolor: colors.sidebarBg,
+          color: colors.textPrimary,
+          borderRight: `1px solid ${colors.border}`,
+          boxShadow: "4px 0 20px rgba(0,0,0,0.25)",
           top: "64px",
           height: "calc(100% - 64px)",
         },
@@ -71,7 +84,7 @@ function AdminSidebar({ open, onClose }) {
         sx={{
           px: 3,
           pb: 2,
-          color: "#9CA3AF",
+          color: colors.textSecondary,
           fontSize: 12,
           fontWeight: 600,
         }}
@@ -91,7 +104,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <DashboardIcon sx={{ color: "#FFFFFF" }} />
+            <DashboardIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Dashboard" />
         </ListItemButton>
@@ -106,7 +119,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <GroupIcon sx={{ color: "#FFFFFF" }} />
+            <GroupIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="User Management" />
         </ListItemButton>
@@ -121,7 +134,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <MenuBookIcon sx={{ color: "#FFFFFF" }} />
+            <MenuBookIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Playbooks" />
         </ListItemButton>
@@ -136,7 +149,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <SchoolIcon sx={{ color: "#FFFFFF" }} />
+            <SchoolIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Knowledge Base" />
         </ListItemButton>
@@ -151,7 +164,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <AssessmentIcon sx={{ color: "#FFFFFF" }} />
+            <AssessmentIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Reports" />
         </ListItemButton>
@@ -166,7 +179,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <ReceiptLongIcon sx={{ color: "#FFFFFF" }} />
+            <ReceiptLongIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Audit Logs" />
         </ListItemButton>
@@ -183,7 +196,7 @@ function AdminSidebar({ open, onClose }) {
           }}
         >
           <ListItemIcon>
-            <PersonIcon sx={{ color: "#FFFFFF" }} />
+            <PersonIcon sx={{ color: "inherit" }} />
           </ListItemIcon>
           <ListItemText primary="Profile" />
         </ListItemButton>

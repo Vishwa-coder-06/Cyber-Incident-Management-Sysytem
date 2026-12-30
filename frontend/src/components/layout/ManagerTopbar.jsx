@@ -6,25 +6,32 @@ import {
   Avatar,
   Badge,
   Box,
+  Tooltip,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import SecurityIcon from "@mui/icons-material/Security";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
 
 import { useState, useEffect } from "react";
 import { getUnreadCount } from "../../services/notificationService";
 
 import { useAuth } from "../../contexts/AuthContext";
+import { useThemeMode } from "../../contexts/ThemeContext";
 import UserAvatar from "../common/UserAvatar";
 
 function ManagerTopbar({
   onMenuClick,
+  onMenuMouseEnter,
+  onMenuMouseLeave,
   username = "Manager",
   role = "Incident Manager",
 }) {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { isDark, toggleTheme } = useThemeMode();
   const [unreadCount, setUnreadCount] = useState(0);
 
   const displayName = user?.firstName
@@ -54,7 +61,13 @@ function ManagerTopbar({
     >
       <Toolbar>
 
-        <IconButton color="inherit" edge="start" onClick={onMenuClick}>
+        <IconButton
+          color="inherit"
+          edge="start"
+          onClick={onMenuClick}
+          onMouseEnter={onMenuMouseEnter}
+          onMouseLeave={onMenuMouseLeave}
+        >
           <MenuIcon />
         </IconButton>
 
@@ -66,7 +79,13 @@ function ManagerTopbar({
 
         <Box sx={{ flexGrow: 1 }} />
 
-        <IconButton color="inherit" onClick={() => navigate("/manager/notifications")}>
+        <Tooltip title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}>
+          <IconButton sx={{ color: "#fff" }} onClick={toggleTheme}>
+            {isDark ? <LightModeIcon /> : <DarkModeIcon />}
+          </IconButton>
+        </Tooltip>
+
+        <IconButton sx={{ color: "#fff" }} onClick={() => navigate("/manager/notifications")}>
           <Badge badgeContent={unreadCount} color="error">
             <NotificationsIcon />
           </Badge>

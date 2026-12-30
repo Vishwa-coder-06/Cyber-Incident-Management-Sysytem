@@ -16,6 +16,7 @@ import {
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { getMyIncidents } from "../../services/incidentService";
+import { useThemeMode } from "../../contexts/ThemeContext";
 
 const inputStyle = {
   "& .MuiOutlinedInput-root": {
@@ -61,11 +62,24 @@ function statusChip(status) {
 
 function MyIncidentsContent() {
   const navigate = useNavigate();
+  const { colors } = useThemeMode();
   const [incidents, setIncidents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All Status");
   const [severityFilter, setSeverityFilter] = useState("All Severity");
+
+  const inputStyle = {
+    "& .MuiOutlinedInput-root": {
+      bgcolor: colors.inputBg,
+      color: colors.textPrimary,
+      "& fieldset": { borderColor: colors.inputBorder },
+      "&:hover fieldset": { borderColor: "#1565C0" },
+      "&.Mui-focused fieldset": { borderColor: "#1565C0" },
+    },
+    "& input": { color: colors.textPrimary },
+    "& .MuiSvgIcon-root": { color: colors.iconColor },
+  };
 
   useEffect(() => {
     const params = {};
@@ -88,7 +102,7 @@ function MyIncidentsContent() {
   };
 
   return (
-    <Paper elevation={0} sx={{ bgcolor: "#1E1E1E", p: 3, borderRadius: 2 }}>
+    <Paper elevation={0} sx={{ bgcolor: colors.surfaceBg, border: `1px solid ${colors.border}`, p: 3, borderRadius: 2 }}>
       {/* Filters */}
       <Grid container spacing={2} mb={3}>
         <Grid size={{ xs: 12, md: 4 }}>
@@ -140,18 +154,18 @@ function MyIncidentsContent() {
           <CircularProgress size={28} />
         </Box>
       ) : incidents.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+        <Typography sx={{ color: colors.textSecondary, textAlign: "center", py: 4 }}>
           No incidents found.
         </Typography>
       ) : (
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sx={{ color: "#9CA3AF" }}>ID</TableCell>
-              <TableCell sx={{ color: "#9CA3AF" }}>Title</TableCell>
-              <TableCell sx={{ color: "#9CA3AF" }}>System</TableCell>
-              <TableCell sx={{ color: "#9CA3AF" }}>Severity</TableCell>
-              <TableCell sx={{ color: "#9CA3AF" }}>Status</TableCell>
+              <TableCell sx={{ color: colors.textSecondary }}>ID</TableCell>
+              <TableCell sx={{ color: colors.textSecondary }}>Title</TableCell>
+              <TableCell sx={{ color: colors.textSecondary }}>System</TableCell>
+              <TableCell sx={{ color: colors.textSecondary }}>Severity</TableCell>
+              <TableCell sx={{ color: colors.textSecondary }}>Status</TableCell>
             </TableRow>
           </TableHead>
 
@@ -163,17 +177,17 @@ function MyIncidentsContent() {
                   key={id}
                   hover
                   onClick={() => handleRowClick(incident)}
-                  sx={{ cursor: "pointer", "&:hover": { bgcolor: "#2A2A2A" } }}
+                  sx={{ cursor: "pointer", "&:hover": { bgcolor: colors.hoverBg } }}
                 >
-                  <TableCell sx={{ color: "#9CA3AF" }}>
+                  <TableCell sx={{ color: colors.textSecondary }}>
                     #INC-{id}
                   </TableCell>
 
-                  <TableCell sx={{ color: "#FFFFFF", fontWeight: 600 }}>
+                  <TableCell sx={{ color: colors.textPrimary, fontWeight: 600 }}>
                     {incident.title}
                   </TableCell>
 
-                  <TableCell sx={{ color: "#9CA3AF" }}>
+                  <TableCell sx={{ color: colors.textSecondary }}>
                     {incident.affectedSystem ?? incident.category ?? "—"}
                   </TableCell>
 

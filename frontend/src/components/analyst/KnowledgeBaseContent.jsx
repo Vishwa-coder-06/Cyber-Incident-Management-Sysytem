@@ -77,13 +77,13 @@ function KnowledgeBaseContent() {
 
   const fieldStyle = {
     "& .MuiOutlinedInput-root": {
-      bgcolor: "#2B2B2B", color: "#FFFFFF",
-      "& fieldset": { borderColor: "#444" },
+      bgcolor: "var(--bg-card)", color: "var(--text-primary)",
+      "& fieldset": { borderColor: "var(--border-color)" },
       "&:hover fieldset": { borderColor: "#6750F5" },
       "&.Mui-focused fieldset": { borderColor: "#6750F5" },
     },
-    "& input::placeholder": { color: "#9CA3AF", opacity: 1 },
-    "& .MuiSvgIcon-root": { color: "#FFFFFF" },
+    "& input::placeholder": { color: "var(--text-secondary)", opacity: 1 },
+    "& .MuiSvgIcon-root": { color: "var(--text-primary)" },
   };
 
   return (
@@ -114,7 +114,7 @@ function KnowledgeBaseContent() {
       {loading ? (
         <Box display="flex" justifyContent="center" py={4}><CircularProgress size={28} /></Box>
       ) : articles.length === 0 ? (
-        <Typography sx={{ color: "#9CA3AF", textAlign: "center", py: 4 }}>
+        <Typography sx={{ color: "var(--text-secondary)", textAlign: "center", py: 4 }}>
           No articles found.
         </Typography>
       ) : (
@@ -128,19 +128,19 @@ function KnowledgeBaseContent() {
               elevation={0}
               onClick={() => navigate("/analyst/article-view", { state: { articleId: id } })}
               sx={{
-                bgcolor: "#2B2B2B", p: 3, borderRadius: 2, mb: 2,
+                bgcolor: "var(--bg-card)", p: 3, borderRadius: 2, mb: 2,
                 display: "flex", justifyContent: "space-between", alignItems: "center",
                 cursor: "pointer", transition: "0.2s",
-                "&:hover": { bgcolor: "#343434" },
+                "&:hover": { bgcolor: "var(--bg-hover)" },
               }}
             >
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <BookmarkIcon sx={{ color: "#1565C0", mr: 2 }} />
                 <Box>
-                  <Typography sx={{ color: "#FFFFFF", fontWeight: 700 }}>
+                  <Typography sx={{ color: "var(--text-primary)", fontWeight: 700 }}>
                     {article.title}
                   </Typography>
-                  <Typography sx={{ color: "#9CA3AF", fontSize: 13 }}>
+                  <Typography sx={{ color: "var(--text-secondary)", fontSize: 13 }}>
                     {article.category ?? ""}
                     {article.viewCount != null ? ` · ${article.viewCount} views` : ""}
                   </Typography>
@@ -150,7 +150,7 @@ function KnowledgeBaseContent() {
               <Chip
                 label={article.category ?? tag}
                 size="small"
-                sx={{ bgcolor: tagColor, color: "#FFFFFF", fontWeight: 600 }}
+                sx={{ bgcolor: tagColor, color: "var(--text-primary)", fontWeight: 600 }}
               />
             </Paper>
           );

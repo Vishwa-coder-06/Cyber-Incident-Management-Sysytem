@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,10 +29,25 @@ import reactor.core.publisher.Mono;
 public class DashboardController {
 
     private final WebClient webClient;
+    private final String userServiceUrl;
+    private final String incidentServiceUrl;
+    private final String assignmentServiceUrl;
+    private final String knowledgeServiceUrl;
+    private final String auditServiceUrl;
 
-    public DashboardController(WebClient.Builder webClientBuilder) {
+    public DashboardController(
+            WebClient.Builder webClientBuilder,
+            @Value("${user.service.url:http://localhost:8081}") String userServiceUrl,
+            @Value("${incident.service.url:http://localhost:8082}") String incidentServiceUrl,
+            @Value("${assignment.service.url:http://localhost:8083}") String assignmentServiceUrl,
+            @Value("${knowledge.service.url:http://localhost:8085}") String knowledgeServiceUrl,
+            @Value("${audit.service.url:http://localhost:8087}") String auditServiceUrl) {
         this.webClient = webClientBuilder.build();
-     
+        this.userServiceUrl = userServiceUrl;
+        this.incidentServiceUrl = incidentServiceUrl;
+        this.assignmentServiceUrl = assignmentServiceUrl;
+        this.knowledgeServiceUrl = knowledgeServiceUrl;
+        this.auditServiceUrl = auditServiceUrl;
     }
 
     @GetMapping("/api/dashboard/admin")
@@ -40,42 +56,42 @@ public class DashboardController {
 
         Mono<Object> users =
                 webClient.get()
-                        .uri("http://localhost:8081/api/users")
+                        .uri(userServiceUrl + "/api/users")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(Object.class);
 
         Mono<Object> knowledge =
                 webClient.get()
-                        .uri("http://localhost:8085/api/articles")
+                        .uri(knowledgeServiceUrl + "/api/articles")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(Object.class);
 
         Mono<Long> auditCount =
                 webClient.get()
-                        .uri("http://localhost:8087/api/audits/today/count")
+                        .uri(auditServiceUrl + "/api/audits/today/count")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(Long.class);
 
         Mono<Object> recentAudits =
                 webClient.get()
-                        .uri("http://localhost:8087/api/audits/recent")
+                        .uri(auditServiceUrl + "/api/audits/recent")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(Object.class);
         
         Mono<Long> activePlaybooks =
                 webClient.get()
-                        .uri("http://localhost:8085/api/articles/playbooks/active/count")
+                        .uri(knowledgeServiceUrl + "/api/articles/playbooks/active/count")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(Long.class);
 
         Mono<Object> incidentTrend =
                 webClient.get()
-                        .uri("http://localhost:8082/api/incidents/dashboard/trend")
+                        .uri(incidentServiceUrl + "/api/incidents/dashboard/trend")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(Object.class);
@@ -120,7 +136,7 @@ public class DashboardController {
             @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
 
         return webClient.get()
-                .uri("http://localhost:8082/api/incidents/reporter/dashboard/" + userId)
+                .uri(incidentServiceUrl + "/api/incidents/reporter/dashboard/" + userId)
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .retrieve()
                 .bodyToMono(Object.class);
@@ -131,7 +147,7 @@ public class DashboardController {
             @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
 
         return webClient.get()
-                .uri("http://localhost:8083/api/assignments/manager/dashboard")
+                .uri(assignmentServiceUrl + "/api/assignments/manager/dashboard")
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .retrieve()
                 .bodyToMono(Object.class);
@@ -146,7 +162,7 @@ public class DashboardController {
         Mono<IncidentSummary> incident =
                 webClient.get()
                         .uri(
-                            "http://localhost:8082/api/incidents/{id}",
+                            incidentServiceUrl + "/api/incidents/{id}",
                             incidentId
                         )
                         .header(
@@ -161,7 +177,7 @@ public class DashboardController {
         Mono<List<Map<String, Object>>> analysts =
                 webClient.get()
                         .uri(
-                            "http://localhost:8081/api/users/role/ANALYST"
+                            userServiceUrl + "/api/users/role/ANALYST"
                         )
                         .header(
                             HttpHeaders.AUTHORIZATION,
@@ -218,7 +234,7 @@ public class DashboardController {
 
                                         return webClient.get()
                                                 .uri(
-                                                    "http://localhost:8082/api/incidents/analyst/{analystId}/active-count",
+                                                    incidentServiceUrl + "/api/incidents/analyst/{analystId}/active-count",
                                                     analystId
                                                 )
                                                 .header(
@@ -301,7 +317,7 @@ public class DashboardController {
         // Get all analysts
         Mono<List<Map<String, Object>>> analysts =
                 webClient.get()
-                        .uri("http://localhost:8081/api/users/role/ANALYST")
+                        .uri(userServiceUrl + "/api/users/role/ANALYST")
                         .header(HttpHeaders.AUTHORIZATION, token)
                         .retrieve()
                         .bodyToMono(
@@ -339,7 +355,7 @@ public class DashboardController {
 
                                 return webClient.get()
                                         .uri(
-                                            "http://localhost:8082/api/incidents/analyst/{analystId}/active-count",
+                                            incidentServiceUrl + "/api/incidents/analyst/{analystId}/active-count",
                                             analystId
                                         )
                                         .header(
@@ -417,7 +433,7 @@ public class DashboardController {
             @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
 
         return webClient.get()
-                .uri("http://localhost:8081/api/users")
+                .uri(userServiceUrl + "/api/users")
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .retrieve()
                 .bodyToMono(Object.class);
@@ -448,7 +464,7 @@ public class DashboardController {
             @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
 
         return webClient.post()
-                .uri("http://localhost:8081/api/users")
+                .uri(userServiceUrl + "/api/users")
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .bodyValue(request)
                 .retrieve()
@@ -462,7 +478,7 @@ public class DashboardController {
             @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
 
         return webClient.put()
-                .uri("http://localhost:8081/api/users/{id}", id)
+                .uri(userServiceUrl + "/api/users/{id}", id)
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .bodyValue(request)
                 .retrieve()
@@ -476,7 +492,7 @@ public class DashboardController {
 
         return webClient.get()
                 .uri(
-                    "http://localhost:8082/api/incidents/reports"
+                    incidentServiceUrl + "/api/incidents/reports"
                 )
                 .header(
                     HttpHeaders.AUTHORIZATION,
@@ -492,7 +508,7 @@ public class DashboardController {
             String token) {
 
         return webClient.get()
-                .uri("http://localhost:8087/api/audits")
+                .uri(auditServiceUrl + "/api/audits")
                 .header(
                         HttpHeaders.AUTHORIZATION,
                         token)
@@ -532,7 +548,7 @@ public class DashboardController {
 
         return webClient.get()
                 .uri(
-                    "http://localhost:8087/api/audits/action/{action}",
+                    auditServiceUrl + "/api/audits/action/{action}",
                     action)
                 .header(
                         HttpHeaders.AUTHORIZATION,
@@ -549,7 +565,7 @@ public class DashboardController {
 
         return webClient.get()
                 .uri(
-                    "http://localhost:8087/api/audits/user/{userId}",
+                    auditServiceUrl + "/api/audits/user/{userId}",
                     userId)
                 .header(
                         HttpHeaders.AUTHORIZATION,
@@ -564,7 +580,7 @@ public class DashboardController {
             String token) {
 
         return webClient.get()
-                .uri("http://localhost:8081/api/settings")
+                .uri(userServiceUrl + "/api/settings")
                 .header(
                         HttpHeaders.AUTHORIZATION,
                         token)
@@ -579,7 +595,7 @@ public class DashboardController {
             String token) {
 
         return webClient.put()
-                .uri("http://localhost:8081/api/settings")
+                .uri(userServiceUrl + "/api/settings")
                 .header(
                         HttpHeaders.AUTHORIZATION,
                         token)
@@ -593,7 +609,7 @@ public class DashboardController {
             @RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
 
         return webClient.get()
-                .uri("http://localhost:8081/api/users/me")
+                .uri(userServiceUrl + "/api/users/me")
                 .header(HttpHeaders.AUTHORIZATION, token)
                 .retrieve()
                 .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
@@ -603,7 +619,7 @@ public class DashboardController {
 
                     if ("REPORTER".equals(role)) {
                         return webClient.get()
-                                .uri("http://localhost:8082/api/incidents")
+                                .uri(incidentServiceUrl + "/api/incidents")
                                 .header(HttpHeaders.AUTHORIZATION, token)
                                 .retrieve()
                                 .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {})
@@ -629,7 +645,7 @@ public class DashboardController {
                                 .onErrorReturn(new com.secureops.gateway.dto.ProfileStatsResponse("REPORTER", 0, "Reported Incidents", 0, "Resolved Reports"));
                     } else if ("ANALYST".equals(role)) {
                         return webClient.get()
-                                .uri("http://localhost:8082/api/incidents")
+                                .uri(incidentServiceUrl + "/api/incidents")
                                 .header(HttpHeaders.AUTHORIZATION, token)
                                 .retrieve()
                                 .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {})
@@ -655,7 +671,7 @@ public class DashboardController {
                                 .onErrorReturn(new com.secureops.gateway.dto.ProfileStatsResponse("ANALYST", 0, "Assigned Incidents", 0, "Resolved Incidents"));
                     } else if ("MANAGER".equals(role)) {
                         return webClient.get()
-                                .uri("http://localhost:8082/api/incidents")
+                                .uri(incidentServiceUrl + "/api/incidents")
                                 .header(HttpHeaders.AUTHORIZATION, token)
                                 .retrieve()
                                 .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {})
@@ -677,14 +693,14 @@ public class DashboardController {
                                 .onErrorReturn(new com.secureops.gateway.dto.ProfileStatsResponse("MANAGER", 0, "Assigned", 0, "Unassigned"));
                     } else { // ADMIN
                         Mono<List<Map<String, Object>>> playbooksMono = webClient.get()
-                                .uri("http://localhost:8085/api/articles/playbooks")
+                                .uri(knowledgeServiceUrl + "/api/articles/playbooks")
                                 .header(HttpHeaders.AUTHORIZATION, token)
                                 .retrieve()
                                 .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {})
                                 .onErrorReturn(List.of());
 
                         Mono<List<Map<String, Object>>> articlesMono = webClient.get()
-                                .uri("http://localhost:8085/api/articles")
+                                .uri(knowledgeServiceUrl + "/api/articles")
                                 .header(HttpHeaders.AUTHORIZATION, token)
                                 .retrieve()
                                 .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {})

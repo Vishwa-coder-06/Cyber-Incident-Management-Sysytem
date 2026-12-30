@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.secureops.assignmentservice.config.FeignConfig;
 import com.secureops.common.dto.UserResponse;
 
-@FeignClient(name = "user-service", configuration = FeignConfig.class)
+@FeignClient(name = "user-service", url = "${user.service.url:http://localhost:8081}", configuration = FeignConfig.class)
 public interface UserClient {
 
 	@GetMapping("/api/users/{id}")

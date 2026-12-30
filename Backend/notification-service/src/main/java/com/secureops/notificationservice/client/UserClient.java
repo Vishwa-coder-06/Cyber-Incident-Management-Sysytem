@@ -9,8 +9,8 @@ import com.secureops.notificationservice.config.FeignConfig;
 
 @FeignClient(
         name = "user-service",
-        url = "http://localhost:8081",
-        configuration =FeignConfig.class
+        url = "${user.service.url:http://localhost:8081}",
+        configuration = FeignConfig.class
 )
 public interface UserClient {
 

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.secureops.assignmentservice.config.FeignConfig;
 import com.secureops.common.dto.IncidentSummary;
 
-@FeignClient(name="incident-service",  configuration = FeignConfig.class)
+@FeignClient(name = "incident-service", url = "${incident.service.url:http://localhost:8082}", configuration = FeignConfig.class)
 public interface IncidentClient {
 
     @PutMapping("/api/incidents/{incidentId}/assign/{analystId}")

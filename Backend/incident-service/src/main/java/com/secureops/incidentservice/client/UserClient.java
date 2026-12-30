@@ -9,7 +9,7 @@ import com.secureops.incidentservice.config.FeignConfig;
 
 @FeignClient(
         name = "user-service",
-        url = "http://localhost:8081",
+        url = "${user.service.url:http://localhost:8081}",
         configuration = FeignConfig.class
 )
 public interface UserClient {

@@ -1,5 +1,6 @@
 package com.secureops.gateway.client;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -11,9 +12,11 @@ public class IncidentClient {
 
     private final WebClient webClient;
 
-    public IncidentClient(WebClient.Builder webClientBuilder) {
+    public IncidentClient(
+            WebClient.Builder webClientBuilder,
+            @Value("${incident.service.url:http://localhost:8082}") String incidentServiceUrl) {
         this.webClient = webClientBuilder
-                .baseUrl("http://localhost:8082")
+                .baseUrl(incidentServiceUrl)
                 .build();
     }
 

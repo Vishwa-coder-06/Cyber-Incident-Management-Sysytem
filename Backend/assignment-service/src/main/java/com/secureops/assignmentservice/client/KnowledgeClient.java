@@ -10,7 +10,7 @@ import com.secureops.common.dto.KnowledgeSummary;
 
 @FeignClient(
         name = "knowledge-service",
-        url = "http://localhost:8085",
+        url = "${knowledge.service.url:http://localhost:8085}",
         configuration = FeignConfig.class
 )
 public interface KnowledgeClient {

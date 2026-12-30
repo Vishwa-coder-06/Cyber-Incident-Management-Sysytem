@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Box, Button, Paper, Typography, CircularProgress } from "@mui/material";
-import IncidentCard from "./IncidentCard";
+import IncidentCard from "./Incidentcard";
 import { useNavigate } from "react-router-dom";
 import { getMyIncidents } from "../../../services/incidentService";
 import { useThemeMode } from "../../../contexts/ThemeContext";
